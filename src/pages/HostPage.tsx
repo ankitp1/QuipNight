@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ensureAnonymousAuth, startServerOffsetListener } from '../lib/firebase';
 import {
   advanceAfterMatchupResults,
@@ -42,6 +42,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showManagePlayers, setShowManagePlayers] = useState(false);
+  const creatingRef = useRef(false);
 
   const speech = useSpeech();
 
@@ -55,6 +56,8 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
   }, [activeTheme]);
 
   const initNewRoom = useCallback(async (uid: string) => {
+    if (creatingRef.current) return;
+    creatingRef.current = true;
     setLoading(true);
     setError(null);
     setTakenOverByOtherHost(false);
@@ -65,6 +68,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to create room.');
     } finally {
+      creatingRef.current = false;
       setLoading(false);
     }
   }, []);
@@ -102,9 +106,10 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
     if (!roomCode || !hostUid) return;
     const unsub = subscribeRoom(roomCode, (data) => {
       if (!data) {
+        // Room was deleted or expired (>6h old) — automatically start a fresh lobby once
         setRoom(null);
         setTakenOverByOtherHost(false);
-        setLoading(false);
+        void initNewRoom(hostUid);
         return;
       }
       if (data.hostUid !== hostUid) {
@@ -119,7 +124,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
       setLoading(false);
     });
     return () => unsub();
-  }, [roomCode, hostUid]);
+  }, [roomCode, hostUid, initNewRoom]);
 
   const runAction = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -184,7 +189,19 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
     );
   }
 
-  if (!room || !roomCode) return null;
+  if (!room || !roomCode) {
+    return (
+      <div className="landing-shell">
+        <h1 className="brand-title">Quip Night</h1>
+        <p className="brand-subtitle">Starting a fresh lobby...</p>
+        {hostUid && (
+          <button type="button" className="btn btn-primary" onClick={() => initNewRoom(hostUid)}>
+            Create Lobby Now
+          </button>
+        )}
+      </div>
+    );
+  }
 
   const players = getActivePlayers(room);
   const audience = getAudienceMembers(room);
