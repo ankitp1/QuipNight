@@ -1,0 +1,3153 @@
+[
+  {
+    "id": "p001",
+    "text": "What two words would passengers never want to hear a pilot say?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p002",
+    "text": "You would never go on a roller coaster called ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p003",
+    "text": "The secret to a happy life",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p004",
+    "text": "If a winning coach gets Gatorade dumped on his head, what should get dumped on the losing coach?",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "urine"
+        ],
+        "comeback": "Hey, football's not a watersport."
+      }
+    ]
+  },
+  {
+    "id": "p005",
+    "text": "Name a candle scent designed specifically for Kim Kardashian",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p006",
+    "text": "You should never give alcohol to ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p007",
+    "text": "Everyone knows that monkeys hate ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p008",
+    "text": "The biggest downside to living in Hell",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p009",
+    "text": "Jesus's REAL last words",
+    "rating": "unhinged",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p010",
+    "text": "The worst thing for an evil witch to turn you into",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p011",
+    "text": "The Skittles flavor that just missed the cut",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p012",
+    "text": "On your wedding night, it would be horrible to find out that the person you married is ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p013",
+    "text": "A name for a really bad Broadway musical",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p014",
+    "text": "The first thing you would do after winning the lottery",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p015",
+    "text": "What's actually causing global warming?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p016",
+    "text": "A name for a brand of designer adult diapers",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p017",
+    "text": "Name a TV drama that's about a vampire doctor",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p018",
+    "text": "Something squirrels probably do when no one is looking",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p019",
+    "text": "The crime you would commit if you could get away with it",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p020",
+    "text": "Come up with a great title for the next awkward teen sex movie",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p021",
+    "text": "What's the Mona Lisa smiling about?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p022",
+    "text": "A terrible name for a cruise ship",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p023",
+    "text": "What FDR meant to say was, \"We have nothing to fear, but ____\"",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p024",
+    "text": "Come up with a title for an adult version of any classic video game",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p025",
+    "text": "The name of a font nobody would ever use",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p026",
+    "text": "Something you should never put on an open wound",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p027",
+    "text": "Scientists say erosion, but we all know the Grand Canyon was actually made by ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p028",
+    "text": "The real reason the dinosaurs died",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p029",
+    "text": "Come up with the name of a country that doesn't exist",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p030",
+    "text": "The best way to keep warm on a cold winter night",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p031",
+    "text": "A college major you don't see at many universities",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p032",
+    "text": "What would make baseball more entertaining to watch?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p033",
+    "text": "The best thing about going to prison",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p034",
+    "text": "The best title for a new national anthem for the USA",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p035",
+    "text": "Come up with the name of a book that would sell a million copies, immediately",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p036",
+    "text": "What would you do if you were left alone in the White House for an hour?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p037",
+    "text": "Invent a family-friendly replacement word that you could say instead of an actual curse word",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p038",
+    "text": "A better name for testicles",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p039",
+    "text": "The name of the reindeer Santa didn't pick to pull his sleigh",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p040",
+    "text": "What's the first thing you would do if you could time travel?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p041",
+    "text": "The name of a pizza place you should never order from",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p042",
+    "text": "A not-very-scary name for a pirate",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p043",
+    "text": "Come up with a name for a beer made especially for monkeys",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p044",
+    "text": "The best thing about living in an igloo",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p045",
+    "text": "The worst way to be murdered",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p046",
+    "text": "Something you shouldn't get your significant other for Valentine's Day",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p047",
+    "text": "A dangerous thing to do while driving",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p048",
+    "text": "Something you shouldn't wear to a job interview",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p049",
+    "text": "The #1 reason penguins can't fly",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p050",
+    "text": "Using only two words, a new state motto for Texas",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p051",
+    "text": "The hardest thing about being Batman",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p052",
+    "text": "A great way to kill time at work",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p053",
+    "text": "Come up with a really bad TV show that starts with Baby ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p054",
+    "text": "Why does the Tower of Pisa lean?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p055",
+    "text": "What's wrong with these kids today?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p056",
+    "text": "A great new invention that starts with Automatic ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p057",
+    "text": "Come up with a really bad football penalty that begins with Intentional ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p058",
+    "text": "A Starbucks coffee that should never exist",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p059",
+    "text": "There's Gryffindor, Ravenclaw, Slytherin, and Hufflepuff, but what's the Hogwarts house few have ever heard of?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p060",
+    "text": "The worst words to say for the opening of a eulogy at a funeral",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p061",
+    "text": "Something you should never use as a scarf",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p062",
+    "text": "Invent a holiday that you think everyone would enjoy",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p063",
+    "text": "The best news you could get today",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p064",
+    "text": "Usually, it's bacon, lettuce and tomato, but come up with a BLT you wouldn't want to eat",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p065",
+    "text": "The worst thing you could stuff a bed mattress with",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p066",
+    "text": "A great opening line to start a conversation with a stranger at a party",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p067",
+    "text": "Something you would like to fill a swimming pool with",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p068",
+    "text": "Miley Cyrus' Wi-Fi password, possibly",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p069",
+    "text": "If you were allowed to name someone else's baby any weird thing you wanted, what would you name it?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p070",
+    "text": "A fun thing to think about during mediocre sex",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p071",
+    "text": "You know you're in for a bad taxi ride when ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p072",
+    "text": "Where do babies come from?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p073",
+    "text": "The terrible fate of the snowman Olaf in a director's cut of \"Frozen\"",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p074",
+    "text": "Sometimes, after a long day, you just need to ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p075",
+    "text": "The worst way to spell Mississippi",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p076",
+    "text": "Give me one good reason why I shouldn't spank you right now",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p077",
+    "text": "The best pick-up line for an elderly singles mixer",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p078",
+    "text": "A good stage name for a chimpanzee stripper",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p079",
+    "text": "The best place to bury all those bodies",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p080",
+    "text": "One place a finger shouldn't go",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p081",
+    "text": "Come up with a name for the most difficult yoga pose known to mankind",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p082",
+    "text": "What's lurking under your bed when you sleep?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p083",
+    "text": "The name of a canine comedy club with puppy stand-up comedians",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p084",
+    "text": "A great name for a nude beach in Alaska",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p085",
+    "text": "Make up the title of a movie that is based on the first time you had sex",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p086",
+    "text": "A vanity license plate a jerk in an expensive car would get",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p087",
+    "text": "A good fake name to use when checking into a hotel",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p088",
+    "text": "A good catchphrase to yell every time you finish pooping",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p089",
+    "text": "Your personal catchphrase if you were on one of those \"Real Housewives\" shows",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p090",
+    "text": "The Katy Perry Super Bowl halftime show would have been better with ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p091",
+    "text": "Okay... fine! What do YOU want to talk about then?!!!",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p092",
+    "text": "Miller Lite beer would make a lot of money if they came up with a beer called Miller Lite ____",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p093",
+    "text": "Something you should never stick up your butt",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p094",
+    "text": "A terrible name for a clown",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p095",
+    "text": "An inappropriate thing to do at a cemetery",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p096",
+    "text": "Like chicken fingers or chicken poppers, a new appetizer name for your fun theme restaurant: chicken ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p097",
+    "text": "Thing you'd be most surprised to have a dentist find in your mouth",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p098",
+    "text": "Rename Winnie-the-Pooh to something more appropriate/descriptive",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p099",
+    "text": "Name the sequel to \"Titanic\" if there were one. \"Titanic 2: ____\"",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p100",
+    "text": "An alternate use for a banana",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p101",
+    "text": "What you'd guess is an unadvertised ingredient in most hot dogs",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p102",
+    "text": "Name your new haircutting establishment",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p103",
+    "text": "Something that would make an awful hat",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p104",
+    "text": "How many monkeys is too many monkeys?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p105",
+    "text": "Something you'd be surprised to see a donkey do",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p106",
+    "text": "The title you'd come up with if you were writing the Olympics theme song",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p107",
+    "text": "Something you should never say to your mother",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p108",
+    "text": "Come up with a name for a new, very manly cocktail",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p109",
+    "text": "Where's the best place to hide from the shadow monsters?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p110",
+    "text": "The three ingredients in the worst smoothie ever",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p111",
+    "text": "The best thing to use when you're out of toilet paper",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p112",
+    "text": "Come up with a catchier, more marketable name for the Bible",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p113",
+    "text": "The most presidential name you can think of (that isn't already the name of a president)",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p114",
+    "text": "A good way to get fired",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p115",
+    "text": "If we can't afford to bury or cremate you, what should we do with your body?",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p116",
+    "text": "Name the eighth dwarf, who got cut at the last minute",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p117",
+    "text": "A good place to hide boogers",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p118",
+    "text": "Come up with the name for a new TV show with the word Spanky in it",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p119",
+    "text": "A fun trick to play on the Pope",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p120",
+    "text": "Where do you think the beef really is?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p121",
+    "text": "Something it'd be fun to throw off the Eiffel Tower",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p122",
+    "text": "Write a newspaper headline that will really catch people's attention",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p123",
+    "text": "The worst job title that starts with Assistant ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p124",
+    "text": "The last person you'd consider inviting to your birthday party",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p125",
+    "text": "The grossest thing you'd put in your mouth for $18",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p126",
+    "text": "What John Goodman's belches smell like",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p127",
+    "text": "The name of a new perfume by Betty White",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p128",
+    "text": "The worst name for a robot",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p129",
+    "text": "The first names of each of your nipples",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p130",
+    "text": "The most embarrassing name for a dog",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p131",
+    "text": "The worst thing you could discover in your burrito",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p132",
+    "text": "One thing never to do on a first date",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p133",
+    "text": "Ozzy Osbourne's Twitter password, probably",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p134",
+    "text": "Who let the dogs out?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p135",
+    "text": "What do vegans taste like?",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p136",
+    "text": "An item NOT found in Taylor Swift's purse",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p137",
+    "text": "Name a new reggae band made up entirely of chickens",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p138",
+    "text": "Name a children's book by someone who hates children",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p139",
+    "text": "The name of your new plumbing company",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p140",
+    "text": "Make up a word that describes the sound of farting into a bowl of mac & cheese",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p141",
+    "text": "A new ice cream flavor that no one would ever order",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p142",
+    "text": "Name a new movie starring a talking goat who is president of the United States",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p143",
+    "text": "Something that would not work well as a dip for tortilla chips",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p144",
+    "text": "If God has a sense of humor, he welcomes people to heaven by saying, \"____\"",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p145",
+    "text": "The name of a clothing store for overweight leprechauns",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p146",
+    "text": "Something upsetting you could say to the cable guy as he installs your television service",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p147",
+    "text": "The worst thing that could jump out of a bachelor party cake",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p148",
+    "text": "Come up with a name for a new beer marketed toward babies",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p149",
+    "text": "A terrible theme for a high school prom",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p150",
+    "text": "Make up a name for a silent-film porno from the 1920s",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p151",
+    "text": "Something you should not whisper to your grandmother",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p152",
+    "text": "A terrible name for a 1930s gangster",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p153",
+    "text": "Brand name of a bottled water sold in the land of Oz",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p154",
+    "text": "A fun thing to yell as a baby is being born",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p155",
+    "text": "The worst family secret that could come out over Thanksgiving dinner",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p156",
+    "text": "The name of a toilet paper specifically designed for the Queen of England",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p157",
+    "text": "Something you'd probably find a lot of in God's refrigerator",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p158",
+    "text": "The worst person to narrate the audiobook of \"Fifty Shades of Grey\"",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p159",
+    "text": "A lawn decoration sure to make the neighbors mad",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p160",
+    "text": "The worst thing to say when trying to adopt a pet",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p161",
+    "text": "A good name for an erotic bakery",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p162",
+    "text": "People wouldn't respect He-Man as much if, to gain his power, he held up his sword and shouted ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p163",
+    "text": "Fun thing to do if locked in the mall overnight",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p164",
+    "text": "The worst person to receive a sponge bath from",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p165",
+    "text": "Pants would be a whole lot better if they ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p166",
+    "text": "The most awesome Guinness World Record to break",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p167",
+    "text": "A little-known way to get gum out of your hair",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p168",
+    "text": "It's bad to be buried alive. It's worse to be buried alive with ____.",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p169",
+    "text": "Something that would not work as well as skis",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p170",
+    "text": "A rejected title for \"The Good, The Bad and the Ugly\" was \"The Good, the Bad and the ____\"",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p171",
+    "text": "A rejected name for a ship in the U.S. Naval Fleet: the USS ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p172",
+    "text": "What to say to get out of jury duty",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p173",
+    "text": "What the Statue of Liberty is hiding beneath that robe",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p174",
+    "text": "There's only one time that murder is acceptable and that is when ____",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p175",
+    "text": "Take any well-known restaurant and slightly change its name to something inappropriate",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p176",
+    "text": "Little-known fact: The government allows peanut butter to contain up to 10% ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p177",
+    "text": "A good sign that your house is haunted",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p178",
+    "text": "A catchy name for a sperm bank",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p179",
+    "text": "A bad occupation for a robot to have",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p180",
+    "text": "A sequel to the painting Dogs Playing Poker",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p181",
+    "text": "The Tooth Fairy's other job",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p182",
+    "text": "Little-known fact: A secret area in the White House is the ____ room",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p183",
+    "text": "An invention by Thomas Edison that never caught on",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p184",
+    "text": "A bad place to skinny-dip",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p185",
+    "text": "What time is it?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p186",
+    "text": "A birthday present you shouldn't get for your grandmother",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p187",
+    "text": "A short motto everyone should live by",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p188",
+    "text": "Invent a Christmas tradition sure to catch on",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p189",
+    "text": "A bad thing to yell during church",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p190",
+    "text": "The unsexiest thought you can have",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p191",
+    "text": "A good improvement to make to Mt. Rushmore",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p192",
+    "text": "The best way to start your day",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p193",
+    "text": "The worst name for a summer camp",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p194",
+    "text": "Something that's made worse by adding cheese",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p195",
+    "text": "Three things are certain in life: Death, Taxes, and ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p196",
+    "text": "A faster way to get home from the Land of Oz is to click your heels three times and say ____.",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p197",
+    "text": "The first commandment in the new religion you started",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p198",
+    "text": "Come up with a name for a rock band made up entirely of baby ducks",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p199",
+    "text": "Something that is currently legal that should be banned",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p200",
+    "text": "A word that should never follow Beef ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p201",
+    "text": "The perfect song to hum on the toilet",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p202",
+    "text": "A bad thing to say to a cop as he writes you a speeding ticket",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p203",
+    "text": "Something you shouldn't buy off of Craigslist",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p204",
+    "text": "Take any U.S. president's name and turn it into something inappropriate",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p205",
+    "text": "We can all agree that ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p206",
+    "text": "The name you would give to a really mopey pig",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p207",
+    "text": "A great name to have on a fake I.D.",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p208",
+    "text": "What robots dream about",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p209",
+    "text": "What really happened to Amelia Earhart",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p210",
+    "text": "How far is too far?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p211",
+    "text": "If at first you don't succeed...",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p212",
+    "text": "Finish this sentence: When I'm rich, my mansion will have a room called The ____ Room.",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p213",
+    "text": "Something you'd be surprised to see come out of a pimple you pop",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p214",
+    "text": "Today's music needs more ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p215",
+    "text": "A fun trick to play on your doctor",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p216",
+    "text": "A bad place for your rocket ship to crash would be The Planet of the ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p217",
+    "text": "A bad campaign slogan for a congressperson",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p218",
+    "text": "The coolest way to die",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p219",
+    "text": "Two people from history that should definitely have sex",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p220",
+    "text": "The name of an all-male version of Hooters",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p221",
+    "text": "A little-known nickname for New Orleans",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p222",
+    "text": "The next product for Matthew McConaughey to endorse",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p223",
+    "text": "A unique way to escape from prison",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p224",
+    "text": "The title of a new YouTube cat video that's sure to go viral",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p225",
+    "text": "A gift nobody would want: The ____ of the Month Club",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p226",
+    "text": "A just-so-crazy-it's-brilliant business idea to pitch on \"Shark Tank\"",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p227",
+    "text": "A terrifying fortune cookie fortune",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p228",
+    "text": "It would be scary to read on a food package: \"May contain trace elements of ____.\"",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p229",
+    "text": "What a dog sext message might say",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p230",
+    "text": "Something the devil is afraid of",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p231",
+    "text": "CBS should air a TV show about lawyers who are also ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p232",
+    "text": "A great thing to yell before jumping out of an airplane",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p233",
+    "text": "What you hope the Mars Rover finds",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p234",
+    "text": "A TMZ headline you really want to see",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p235",
+    "text": "Something that will get you thrown out of a Wendy's",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p236",
+    "text": "A rejected phrase for one of those Valentine heart candies",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p237",
+    "text": "Where missing socks go",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p238",
+    "text": "The first sign that you're old",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p239",
+    "text": "The name of a cocktail for hillbillies",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p240",
+    "text": "Graffiti you might find in a kindergarten",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p241",
+    "text": "The worst thing to wear to your court trial",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p242",
+    "text": "A rejected crayon color",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p243",
+    "text": "An angry review you'd give this game",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p244",
+    "text": "Bad advice for new graduates",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p245",
+    "text": "The best way to tell if someone is dead",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p246",
+    "text": "A terrible talent to have for the Miss America Pageant",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p247",
+    "text": "Tomorrow's news headline: Scientists Are Shocked to Discover That ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p248",
+    "text": "The worst material with which to make a snowman",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p249",
+    "text": "A terrible sportscaster catchphrase for when somebody dunks a basketball",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p250",
+    "text": "The first thing a pig would say if it could talk",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p251",
+    "text": "A surprising job entry on Abraham Lincoln's resume",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p252",
+    "text": "The worst shape for an animal cracker",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p253",
+    "text": "A weird thing to find in your grandparents' bedside table",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p254",
+    "text": "The worst name for a big and tall store",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p255",
+    "text": "Something you'd yell to heckle the performing dolphins at Sea World",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p256",
+    "text": "A new name for kumquats",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p257",
+    "text": "The name of a shampoo for hippies",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p258",
+    "text": "The real secret to living to age 100",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p259",
+    "text": "What really happens if you tear off that mattress tag",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p260",
+    "text": "A bad first line for your presidential inauguration speech",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p261",
+    "text": "A fun thing to do with a bowl of pudding",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p262",
+    "text": "Another use for cooked spaghetti",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p263",
+    "text": "A weird physical way to greet someone",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p264",
+    "text": "The worst name for a tanning salon",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p265",
+    "text": "The worst word that can come before fart",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p266",
+    "text": "A bad substitute for a toothbrush",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p267",
+    "text": "A trick you shouldn't teach your dog",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p268",
+    "text": "Something you can only do in a Walmart if no one's looking",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p269",
+    "text": "A name for a really cheap hotel",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p270",
+    "text": "The second thing said on the moon",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p271",
+    "text": "Why so serious?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p272",
+    "text": "A tourist attraction in Hell",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p273",
+    "text": "The worst name for a mountain",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p274",
+    "text": "A thought that keeps Santa Claus awake at night",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p275",
+    "text": "The best thing about being really dumb",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p276",
+    "text": "Come up with a name for a salad dressing by Lindsay Lohan",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p277",
+    "text": "What they call pooping in the Land of Oz",
+    "rating": "unhinged",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p278",
+    "text": "A completely wrong way to spell Jennifer Aniston",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p279",
+    "text": "The worst way to remove pubic hair",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p280",
+    "text": "You know you're really drunk when...",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p281",
+    "text": "The best way to defeat terrorism is...",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p282",
+    "text": "An animal Noah shouldn't have saved",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p283",
+    "text": "The biggest secret the government keeps",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p284",
+    "text": "The password to the secret, high-society sex club down the street",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p285",
+    "text": "Another use for gravy",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p286",
+    "text": "The worst name for a rap artist",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p287",
+    "text": "An angry internet comment on a pet store's website",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p288",
+    "text": "A rejected shape for Marshmallow Peeps",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p289",
+    "text": "Something that should never be homemade",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p290",
+    "text": "The worst name for a funeral home",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p291",
+    "text": "What Chewbacca has really been yelling all these years",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p292",
+    "text": "An item on every pervert's grocery list",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p293",
+    "text": "The worst car feature that ends with holder",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p294",
+    "text": "A Tweet from a caveman",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p295",
+    "text": "Knock, knock! Who's there? ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p296",
+    "text": "A great nickname for your armpit hair",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p297",
+    "text": "Pick any city name and make it sound dirty",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p298",
+    "text": "What you want your gravestone to read",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p299",
+    "text": "A slogan to get everyone excited about corn",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p300",
+    "text": "It never ends well when you mix ____ and ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p301",
+    "text": "The best reason to go to Australia",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p302",
+    "text": "The beauty pageant no one wants to see: Miss ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p303",
+    "text": "The perfect meal would be a ____ stuffed in a ____ stuffed in a ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p304",
+    "text": "What's black and white and red all over?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p305",
+    "text": "A little-known fact about the Jolly Green Giant",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p306",
+    "text": "The worst thing to find growing on your neck",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p307",
+    "text": "USA! USA! America is still number one in...",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p308",
+    "text": "A good name for an elderly nudist colony",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p309",
+    "text": "You should never ____ and ____ at the same time",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p310",
+    "text": "What is a tree thinking all day?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p311",
+    "text": "What you call a baby sasquatch",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p312",
+    "text": "A good name for a sex robot",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p313",
+    "text": "A bad reason to call 911",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p314",
+    "text": "Name the next big sexually transmitted disease",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p315",
+    "text": "The worst thing about Canada",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p316",
+    "text": "A strange thing to keep as a pet",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p317",
+    "text": "What kittens would say if they could talk",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p318",
+    "text": "A sign you probably shouldn't put up in your yard",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p319",
+    "text": "What dogs think when they see people naked",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p320",
+    "text": "The sound a tree actually makes when it falls and no one is around to hear it",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p321",
+    "text": "The grossest thing you could find at the bottom of a swimming pool",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p322",
+    "text": "What happens to circumcision skin",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p323",
+    "text": "The worst name for an SUV",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p324",
+    "text": "A good use for toenail clippings",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p325",
+    "text": "The title of the most boring porno ever",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p326",
+    "text": "Something you shouldn't stuff with cheese",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p327",
+    "text": "Something Godzilla does when he's drunk",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p328",
+    "text": "Trash talk you would hear at a chess meet",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p329",
+    "text": "A kinky weird thing that does NOT happen in 50 Shades of Grey (as far as you know)",
+    "rating": "unhinged",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p330",
+    "text": "The best part about being Donald Trump",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p331",
+    "text": "Tip: Never eat at a place called Kentucky Fried ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p332",
+    "text": "Something overheard at the Last Supper",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p333",
+    "text": "The name of a species of dinosaur you wouldn't want to meet",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p334",
+    "text": "The worst way to fly: ____ Airlines",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p335",
+    "text": "So... what was that movie \"Birdman\" about anyway?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p336",
+    "text": "Little-known fact: Over the course of a lifetime, an average person accidentally eats ten ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p337",
+    "text": "A great pet name for a parasitic worm that lives in your ear",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p338",
+    "text": "A prank the Supreme Court Justices probably play on each other",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p339",
+    "text": "A crazy thing to find during a colonoscopy",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p340",
+    "text": "A word that should be in the dictionary but isn't",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p341",
+    "text": "Advice: Never stick your tongue into ____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p342",
+    "text": "The perfect name for a second head that sprouts on your shoulder",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p343",
+    "text": "Something a weatherman might yell if he completely snapped during the weather forecast",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p344",
+    "text": "The worst advice a doctor could give",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p345",
+    "text": "Life hack! Lower your heating bills by...",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p346",
+    "text": "The worst thing that could crawl out of your toilet",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p347",
+    "text": "No one would guess this is where the treasure is buried",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p348",
+    "text": "What your dog thinks when he sees you naked",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p349",
+    "text": "How Garfield the cartoon cat will eventually die",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p350",
+    "text": "The worst pizza is ____-style pizza",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p351",
+    "text": "What to do when your parachute fails",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p352",
+    "text": "Sleepwalking can be a problem but it's not as bad as sleep____",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p353",
+    "text": "A good name for a dog country singer",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p354",
+    "text": "Little-known fact: the fourth Wise Man gave baby Jesus the worst gift of all: ____",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p355",
+    "text": "A theme for a desk calendar that wouldn't sell very well",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p356",
+    "text": "A good name for a restaurant that serves animals with the faces still on them",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p357",
+    "text": "This just in! A ____ has won the election and will become the new governor of Texas.",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p358",
+    "text": "The worst Halloween costume for a young child",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p359",
+    "text": "A lesser-known ingredient in most microwave pizza pockets",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p360",
+    "text": "A better name for the Washington Monument",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p361",
+    "text": "A terrible food truck would be one that goes around selling only ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p362",
+    "text": "The worst thing to overhear during your surgery",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p363",
+    "text": "A better name for dandruff",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p364",
+    "text": "The liquid that would make for the worst salad dressing",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p365",
+    "text": "Paul Bunyan's replacement for Babe The Blue Ox when he dies",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p366",
+    "text": "Make up a word that means \"to make up a word\"",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p367",
+    "text": "The name of Jesus' 13th apostle",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p368",
+    "text": "Something you don't want to find in your Christmas stocking",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p369",
+    "text": "George W. Bush and Dick Cheney's rap duo name",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p370",
+    "text": "The most bitching thing you can airbrush on your van",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p371",
+    "text": "Something you probably shouldn't bring on a trip across the Sahara desert",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p372",
+    "text": "Something you'd love to smash with a wrecking ball",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p373",
+    "text": "Life would be so much better if we all lived in ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p374",
+    "text": "What deer would use for bait if they hunted hunters",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p375",
+    "text": "The best name for an obese rapper",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p376",
+    "text": "If animals took over, an exhibit you'd see at the human zoo",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p377",
+    "text": "A magazine that should never have a nude centerfold",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p378",
+    "text": "Make up a word for the watery substances that come out of a ketchup bottle when you first squeeze it",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p379",
+    "text": "A better name for the game Duck Duck Goose",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p380",
+    "text": "The worst children's board game would be ____, ____ Hippos",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p381",
+    "text": "The world's most boring video game",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p382",
+    "text": "The difference between Grade A beef and Grade B beef",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p383",
+    "text": "A brand of cereal for serial killers",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p384",
+    "text": "A bumper sticker a nudist would have",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p385",
+    "text": "A new, exciting rule for Monopoly: pass Go and collect ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p386",
+    "text": "A rejected name for a Crayola color",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p387",
+    "text": "A rejected title in the Magic School Bus series: The Magic School Bus Goes To ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p388",
+    "text": "A time you should absolutely not wear white",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p389",
+    "text": "A sign that your dog is an idiot",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p390",
+    "text": "A sign you may be in a cult",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p391",
+    "text": "A weird surgery that starts with \"Laser\" ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p392",
+    "text": "A weird thing for a baseball umpire to lean down and say to a catcher",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p393",
+    "text": "Bagels should change their name to ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p394",
+    "text": "Something a friendly heckler would yell at a comedy show",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p395",
+    "text": "The Eiffel Tower would be a lot cooler if it had ____",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p396",
+    "text": "The most embarrassing thing that could happen at prom",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p397",
+    "text": "The name of a bar with no bathrooms",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p398",
+    "text": "The nickname Hitler gave to his moustache, probably",
+    "rating": "unhinged",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Little Furer",
+          "Little Fuhrer",
+          "Little Führer"
+        ],
+        "comeback": "Uhh, actually, Little Furer was probably his nickname for something else..."
+      }
+    ]
+  },
+  {
+    "id": "p399",
+    "text": "The only thing you can remember from inside the womb",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p400",
+    "text": "The dumbest use of science would be to clone a ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p401",
+    "text": "A line you'd see on the Wolf Man's dating profile",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Must love dogs"
+        ],
+        "comeback": "Hey, at least he's house-broken. Mostly."
+      }
+    ]
+  },
+  {
+    "id": "p402",
+    "text": "The greatest part about having lots and lots of back hair",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p403",
+    "text": "The worst thing to hear from your spouse: \"I'm leaving you for ____\"",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p404",
+    "text": "The worst vehicle to drag race in",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p405",
+    "text": "What are mannequins always thinking?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p406",
+    "text": "What keeps Adam Sandler making movies",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p407",
+    "text": "What word should never be followed by an exclamation mark?",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": []
+  },
+  {
+    "id": "p408",
+    "text": "What's that blue liquid in Magic 8 balls?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p409",
+    "text": "What Victoria's Secret models probably do right after a fashion show",
+    "rating": "spicy",
+    "needsReference": true,
+    "triggers": []
+  },
+  {
+    "id": "p410",
+    "text": "An odd sequel to the children's book, The Giving Tree",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "The Taking Tree"
+        ],
+        "comeback": "Personally, I like a tree that takes what he wants. There's nothing more attractive than confidence. I'm sorry, what were we talking about?"
+      }
+    ]
+  },
+  {
+    "id": "p411",
+    "text": "The only way out of Mississippi is to ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "Die"
+        ],
+        "comeback": "Actually, if you die in Mississippi, you're both dead, and in Mississippi."
+      }
+    ]
+  },
+  {
+    "id": "p412",
+    "text": "Forget hamster balls, modern hamsters get around in hamster ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "hoverboards",
+          "hover boards",
+          "hover balls",
+          "hoverballs"
+        ],
+        "comeback": "Yep, and with all that hovering, they don't even get any exercise! This is the Hamster Segway all over again."
+      }
+    ]
+  },
+  {
+    "id": "p413",
+    "text": "What a lazy cowboy names his horse",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "Horse"
+        ],
+        "comeback": "Coincidentally, Horse is what a lazy Quiplash player would type."
+      }
+    ]
+  },
+  {
+    "id": "p414",
+    "text": "The worst time to tell someone you want a divorce is in the middle of ____",
+    "rating": "unhinged",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "sex",
+          "intercourse"
+        ],
+        "comeback": "Actually, nothing you say during sex will hold up in court. At least, that's what the lawyer I'm sleeping with told me."
+      }
+    ]
+  },
+  {
+    "id": "p415",
+    "text": "The name of a singles bar for pirates",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "Booty Bar",
+          "BootyBar",
+          "booty bar"
+        ],
+        "comeback": "Booty Bar? Huh, looks like you just parroted the most common answer to this prompt! Get it? Parroted? (a buzzer sounds) Oops. I just parroted the most common response to your response."
+      }
+    ]
+  },
+  {
+    "id": "p416",
+    "text": "The most pointless volunteer work would be helping the ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "rich",
+          "1%"
+        ],
+        "comeback": "Okay, fine, don't help the rich. But don't go crying to them when you need a name for your new museum wing."
+      }
+    ]
+  },
+  {
+    "id": "p417",
+    "text": "How do you seduce a bear?",
+    "rating": "spicy",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "carefully"
+        ],
+        "comeback": "A careful seduction. Reminds me of the books my mom used to keep by the bathtub."
+      }
+    ]
+  },
+  {
+    "id": "p418",
+    "text": "The first thing Pinocchio did after becoming a real boy",
+    "rating": "unhinged",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "masturbate",
+          "masturbating",
+          "masturbation"
+        ],
+        "comeback": "Oh sure, now that his wood is gone."
+      }
+    ]
+  },
+  {
+    "id": "p419",
+    "text": "The name of a disease that makes you look like a Minion",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Miniongitis"
+        ],
+        "comeback": "Miniongitis, yes. Sadly, miniongitis is incurable. You should always seek out a second op-minion."
+      }
+    ]
+  },
+  {
+    "id": "p420",
+    "text": "The biggest problem with the last Star Wars movie",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "No JarJar",
+          "No Jar Jar",
+          "No Jar-Jar"
+        ],
+        "comeback": "Aww, don't worry sport. Jar Jar went to live on a special farm, where he can run and play with all the other world's worst ideas."
+      }
+    ]
+  },
+  {
+    "id": "p421",
+    "text": "What Johnny Depp would probably bring to your party",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Johnny Dip"
+        ],
+        "comeback": "Mmmm, Johnny Dip. Just dip your Johnny in the dip and... Oh wait, you mean... the dip is from Johnny. Oh, that's even worse!"
+      }
+    ]
+  },
+  {
+    "id": "p422",
+    "text": "Who's the boss?",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Mona"
+        ],
+        "comeback": "You know, there are no right or wrong answers in Quiplash, except for this one. Mona was the boss."
+      }
+    ]
+  },
+  {
+    "id": "p423",
+    "text": "The nickname Van Gogh gave his remaining ear",
+    "rating": "family",
+    "needsReference": true,
+    "triggers": [
+      {
+        "words": [
+          "Righty"
+        ],
+        "comeback": "Righty? Yeah, Van Gogh wasn't really known for being a very creative person, was he?"
+      }
+    ]
+  },
+  {
+    "id": "p424",
+    "text": "The only bad word that can follow \"bacon\"",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "shortage"
+        ],
+        "comeback": "Oh please, don't even joke about a bacon shortage! I'm still reeling from the maple glaze price fixing scandal of 2003."
+      }
+    ]
+  },
+  {
+    "id": "p425",
+    "text": "A good use for an abandoned mall",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "zombie apocalypse",
+          "zombie hideout"
+        ],
+        "comeback": "But if the mall's abandoned, how are the zombies going to get their pink berry?"
+      }
+    ]
+  },
+  {
+    "id": "p426",
+    "text": "A sign you got a bad nose job",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "your nose is gone"
+        ],
+        "comeback": "You know, I had a cousin with no nose! And then you're supposed to say \"How did he smell?\" and I would say \"Terrible!\" (laughs) Okay, let's move on."
+      }
+    ]
+  },
+  {
+    "id": "p427",
+    "text": "Elections would be a whole lot better if instead of debates, we made the candidates ____",
+    "rating": "family",
+    "needsReference": false,
+    "triggers": [
+      {
+        "words": [
+          "wrestle",
+          "wrestling"
+        ],
+        "comeback": "Absolutely! Wrestling would be awesome! Forget about taxes and world peace! I refuse to vote for anyone who can't get out of a figure-four leglock!"
+      }
+    ]
+  }
+]

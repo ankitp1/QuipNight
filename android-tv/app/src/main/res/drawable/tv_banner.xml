@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#1d1238"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#342162"
+        android:pathData="M16,16h288v148h-288z" />
+    <!-- Speech bubble emblem -->
+    <path
+        android:fillColor="#ff3d8b"
+        android:pathData="M96,42h128c11,0 20,9 20,20v50c0,11 -9,20 -20,20h-74l-28,22v-22H96c-11,0 -20,-9 -20,-20V62c0,-11 9,-20 20,-20z" />
+    <!-- Gold quip lines -->
+    <path
+        android:fillColor="#ffc42e"
+        android:pathData="M108,72h104v12H108zM108,96h72v12H108z" />
+    <!-- Cyan sparkle dot -->
+    <path
+        android:fillColor="#00e0ff"
+        android:pathData="M244,44m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+</vector>

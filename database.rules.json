@@ -1,0 +1,59 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid || (data.child('state').child('phase').val() === 'GAME_OVER' && newData.child('hostUid').val() === auth.uid) || (data.child('createdAt').isNumber() && (now - data.child('createdAt').val() > 21600000) && newData.child('hostUid').val() === auth.uid))",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).exists() && data.child('kicked').val() !== true",
+            ".validate": "root.child('rooms').child($code).child('hostUid').val() === auth.uid || (newData.hasChildren(['id', 'name', 'role', 'connected', 'joinedAt', 'score', 'prevScore']) && newData.child('id').val() === $uid && newData.child('name').isString() && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 24 && (newData.child('role').val() === 'player' || newData.child('role').val() === 'audience') && newData.child('connected').isBoolean() && newData.child('joinedAt').isNumber() && newData.child('score').isNumber() && newData.child('prevScore').isNumber() && ((!data.exists() && newData.child('score').val() === 0 && newData.child('prevScore').val() === 0 && newData.child('kicked').val() !== true && (newData.child('role').val() === 'audience' || root.child('rooms').child($code).child('state').child('phase').val() === 'LOBBY')) || (data.exists() && newData.child('score').val() === data.child('score').val() && newData.child('prevScore').val() === data.child('prevScore').val() && newData.child('role').val() === data.child('role').val() && newData.child('kicked').val() === data.child('kicked').val())))"
+          }
+        },
+        "answers": {
+          "$round": {
+            "$promptId": {
+              "$uid": {
+                ".read": "auth != null && (auth.uid === $uid || root.child('rooms').child($code).child('hostUid').val() === auth.uid)",
+                ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child($uid).child('role').val() === 'player' && root.child('rooms').child($code).child('players').child($uid).child('kicked').val() !== true && ((root.child('rooms').child($code).child('state').child('phase').val() === 'ANSWERING' && (($round === '1' && root.child('rooms').child($code).child('state').child('round').val() === 1) || ($round === '2' && root.child('rooms').child($code).child('state').child('round').val() === 2)) && root.child('rooms').child($code).child('assignments').child($round).child($uid).child($promptId).val() === true) || (root.child('rooms').child($code).child('state').child('phase').val() === 'FINAL_ROUND' && root.child('rooms').child($code).child('state').child('finalStep').val() === 'ANSWERING' && $round === '3' && root.child('rooms').child($code).child('finalRound').child('promptId').val() === $promptId))",
+                ".validate": "newData.hasChildren(['text', 'submittedAt']) && newData.child('text').isString() && newData.child('text').val().length <= 160 && newData.child('submittedAt').isNumber()"
+              }
+            }
+          }
+        },
+        "votes": {
+          "$round": {
+            "$matchupIndex": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms').child($code).child('players').child($uid).exists() && root.child('rooms').child($code).child('players').child($uid).child('kicked').val() !== true && root.child('rooms').child($code).child('state').child('phase').val() === 'REVEAL' && root.child('rooms').child($code).child('state').child('revealStep').val() === 'VOTING' && (($round === '1' && root.child('rooms').child($code).child('state').child('round').val() === 1) || ($round === '2' && root.child('rooms').child($code).child('state').child('round').val() === 2)) && ('' + root.child('rooms').child($code).child('state').child('revealIndex').val()) === $matchupIndex && root.child('rooms').child($code).child('matchups').child($round).child($matchupIndex).child('authorA').val() !== $uid && root.child('rooms').child($code).child('matchups').child($round).child($matchupIndex).child('authorB').val() !== $uid",
+                ".validate": "newData.hasChildren(['choice', 'votedAt']) && (newData.child('choice').val() === 'A' || newData.child('choice').val() === 'B') && newData.child('votedAt').isNumber()"
+              }
+            }
+          }
+        },
+        "finalVotes": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('rooms').child($code).child('players').child($uid).exists() && root.child('rooms').child($code).child('players').child($uid).child('kicked').val() !== true && root.child('rooms').child($code).child('state').child('phase').val() === 'FINAL_ROUND' && root.child('rooms').child($code).child('state').child('finalStep').val() === 'VOTING'",
+            ".validate": "newData.hasChildren(['votes', 'votedAt']) && newData.child('votedAt').isNumber()",
+            "votes": {
+              "0": {
+                ".validate": "newData.isString() && newData.val() !== $uid && root.child('rooms').child($code).child('finalRound').child('answers').child(newData.val()).exists()"
+              },
+              "1": {
+                ".validate": "newData.isString() && newData.val() !== $uid && root.child('rooms').child($code).child('finalRound').child('answers').child(newData.val()).exists()"
+              },
+              "2": {
+                ".validate": "newData.isString() && newData.val() !== $uid && root.child('rooms').child($code).child('finalRound').child('answers').child(newData.val()).exists()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
