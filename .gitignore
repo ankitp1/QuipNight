@@ -2,7 +2,14 @@ node_modules
 dist
 .env.local
 .env.*.local
+.firebase
 *.log
 .DS_Store
 firebase-debug.log
 database-debug.log
+tsconfig.tsbuildinfo
+android-tv/.gradle
+android-tv/build
+android-tv/app/build
+android-tv/app/src/main/assets
+quip-night-tv.apk

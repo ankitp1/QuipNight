@@ -5,7 +5,7 @@
     "rooms": {
       "$code": {
         ".read": "auth != null",
-        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid || (data.child('state').child('phase').val() === 'GAME_OVER' && newData.child('hostUid').val() === auth.uid) || (data.child('createdAt').isNumber() && (now - data.child('createdAt').val() > 21600000) && newData.child('hostUid').val() === auth.uid))",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || data.child('hostUid').val() === auth.uid || ((data.child('state').child('phase').val() === 'LOBBY' || data.child('state').child('phase').val() === 'GAME_OVER') && newData.child('hostUid').val() === auth.uid) || (data.child('createdAt').isNumber() && (now - data.child('createdAt').val() > 21600000) && newData.child('hostUid').val() === auth.uid))",
         "players": {
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).exists() && data.child('kicked').val() !== true",

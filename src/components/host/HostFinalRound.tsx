@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import type { PlayerRecord, RoomData } from '../../types/game';
+import { useAutoAdvance } from '../../hooks/useAutoAdvance';
 import { useServerCountdown } from '../../hooks/useServerCountdown';
 import type { SpeechTone } from '../../hooks/useSpeech';
 import { getFinalRoundIntroLine, getFinalVotingLine } from '../../lib/hostLines';
@@ -79,6 +80,22 @@ export function HostFinalRound({
     room.state.paused,
     room.state.pausedRemainingMs,
     handleTimerExpire
+  );
+
+  const showAnswersAutoSec = useAutoAdvance(
+    step === 'SHOW_ANSWERS',
+    8,
+    Boolean(room.state.paused),
+    `final-${step}`,
+    onStartFinalVoting
+  );
+
+  const resultsAutoSec = useAutoAdvance(
+    step === 'RESULTS',
+    9,
+    Boolean(room.state.paused),
+    `final-${step}`,
+    onFinishGame
   );
 
   useEffect(() => {
@@ -212,13 +229,13 @@ export function HostFinalRound({
 
           {step === 'SHOW_ANSWERS' && (
             <button type="button" className="btn btn-gold btn-lg" onClick={onStartFinalVoting}>
-              Open Final Voting →
+              Open Final Voting → {!room.state.paused && showAnswersAutoSec > 0 ? `(${showAnswersAutoSec}s)` : ''}
             </button>
           )}
 
           {step === 'RESULTS' && (
             <button type="button" className="btn btn-primary btn-lg" onClick={onFinishGame}>
-              Crown the Winner! →
+              Crown the Winner! → {!room.state.paused && resultsAutoSec > 0 ? `(${resultsAutoSec}s)` : ''}
             </button>
           )}
         </>

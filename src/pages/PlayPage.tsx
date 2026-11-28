@@ -53,6 +53,15 @@ export function PlayPage({
   // Keep phone screen awake while actively in a room
   const wakeLocked = useWakeLock(Boolean(activeCode));
 
+  // Sync host's chosen theme (Neon vs Claude's Marquee design) to phone UI
+  const activeTheme = room?.settings.theme ?? 'neon';
+  useEffect(() => {
+    document.documentElement.dataset.theme = activeTheme;
+    return () => {
+      delete document.documentElement.dataset.theme;
+    };
+  }, [activeTheme]);
+
   useEffect(() => {
     startServerOffsetListener();
     let cancelled = false;
@@ -239,13 +248,26 @@ export function PlayPage({
   }
 
   const me = room.players?.[uid];
-  if (!me || me.kicked) {
+  if (me?.kicked) {
     return (
       <div className="phone-shell">
         <main className="phone-main" style={{ textAlign: 'center' }}>
-          <div className="error-box">You were removed from room {activeCode}.</div>
+          <div className="error-box">You were removed from the game by the host.</div>
           <button type="button" className="btn btn-primary" onClick={handleLeave}>
-            Join Another Room
+            Back to Join Screen
+          </button>
+        </main>
+      </div>
+    );
+  }
+
+  if (!me) {
+    return (
+      <div className="phone-shell">
+        <main className="phone-main" style={{ textAlign: 'center' }}>
+          <div className="warning-box">The host started a fresh lobby. Tap below to jump back in!</div>
+          <button type="button" className="btn btn-primary btn-lg" onClick={handleLeave}>
+            Rejoin Game
           </button>
         </main>
       </div>

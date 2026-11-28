@@ -24,6 +24,8 @@ export type GamePhase =
 export type RevealStep = 'SHOW_ANSWERS' | 'VOTING' | 'RESULTS';
 export type FinalStep = 'ANSWERING' | 'SHOW_ANSWERS' | 'VOTING' | 'RESULTS';
 
+export type UiTheme = 'neon' | 'claude';
+
 export interface RoomSettings {
   allowedRatings: Record<PromptRating, boolean>;
   answerTimeSec: number;
@@ -31,6 +33,7 @@ export interface RoomSettings {
   finalAnswerTimeSec: number;
   finalVoteTimeSec: number;
   useSafetyQuips: boolean;
+  theme?: UiTheme;
 }
 
 export interface RoomState {

@@ -24,6 +24,7 @@ import {
 import { clearHostSession, loadHostSession, saveHostSession } from '../lib/storage';
 import type { RoomData } from '../types/game';
 import { useSpeech } from '../hooks/useSpeech';
+import { GEMINI_VOICES } from '../lib/geminiTts';
 import { unlockAudio } from '../lib/soundEffects';
 import { HostLobby } from '../components/host/HostLobby';
 import { HostAnswering } from '../components/host/HostAnswering';
@@ -36,6 +37,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
   const [hostUid, setHostUid] = useState<string | null>(null);
   const [roomCode, setRoomCode] = useState<string | null>(null);
   const [room, setRoom] = useState<RoomData | null>(null);
+  const [takenOverByOtherHost, setTakenOverByOtherHost] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,9 +45,19 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
 
   const speech = useSpeech();
 
+  // Sync active theme (Neon vs Claude's Marquee design) to document root
+  const activeTheme = room?.settings.theme ?? 'neon';
+  useEffect(() => {
+    document.documentElement.dataset.theme = activeTheme;
+    return () => {
+      delete document.documentElement.dataset.theme;
+    };
+  }, [activeTheme]);
+
   const initNewRoom = useCallback(async (uid: string) => {
     setLoading(true);
     setError(null);
+    setTakenOverByOtherHost(false);
     try {
       const code = await createRoom(uid, DEFAULT_ROOM_SETTINGS);
       saveHostSession({ roomCode: code });
@@ -89,18 +101,25 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
   useEffect(() => {
     if (!roomCode || !hostUid) return;
     const unsub = subscribeRoom(roomCode, (data) => {
-      if (!data || data.hostUid !== hostUid) {
-        // Saved room expired or belongs to another host — create a fresh one
-        clearHostSession();
+      if (!data) {
         setRoom(null);
-        initNewRoom(hostUid);
+        setTakenOverByOtherHost(false);
+        setLoading(false);
         return;
       }
+      if (data.hostUid !== hostUid) {
+        // Another TV/browser tab claimed the host stage — do NOT auto-overwrite in a loop!
+        setRoom(null);
+        setTakenOverByOtherHost(true);
+        setLoading(false);
+        return;
+      }
+      setTakenOverByOtherHost(false);
       setRoom(data);
       setLoading(false);
     });
     return () => unsub();
-  }, [roomCode, hostUid, initNewRoom]);
+  }, [roomCode, hostUid]);
 
   const runAction = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -119,6 +138,27 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
       <div className="landing-shell">
         <h1 className="brand-title">Quip Night</h1>
         <p className="brand-subtitle">Setting up your stage...</p>
+      </div>
+    );
+  }
+
+  if (takenOverByOtherHost) {
+    return (
+      <div className="landing-shell">
+        <h1 className="brand-title">Quip Night</h1>
+        <p className="brand-subtitle">
+          Another screen (such as your TV) is currently hosting the game.
+        </p>
+        <div className="landing-actions">
+          {hostUid && (
+            <button type="button" className="btn btn-primary btn-lg" onClick={() => initNewRoom(hostUid)}>
+              Host Here Instead
+            </button>
+          )}
+          <button type="button" className="btn btn-secondary btn-lg" onClick={() => onNavigate('/')}>
+            Back Home
+          </button>
+        </div>
       </div>
     );
   }
@@ -213,13 +253,26 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             {players.length} Player{players.length === 1 ? '' : 's'}
           </span>
           {audience.length > 0 && <span className="pill pill-cyan">{audience.length} Audience</span>}
-          {speech.supported && speech.voices.length > 0 && speech.enabled && (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => {
+              const nextTheme = activeTheme === 'claude' ? 'neon' : 'claude';
+              runAction(() =>
+                updateRoomSettings(roomCode, { ...room.settings, theme: nextTheme })
+              );
+            }}
+            title="Switch visual theme for TV and all phones"
+          >
+            {activeTheme === 'claude' ? '🎬 Claude UI' : '🎨 Neon UI'}
+          </button>
+          {speech.geminiEnabled && speech.enabled ? (
             <select
-              aria-label="Host voice"
-              value={speech.selectedVoiceURI}
+              aria-label="AI Host voice"
+              value={speech.geminiVoice}
               onChange={(e) => {
                 unlockAudio();
-                speech.setSelectedVoiceURI(e.target.value);
+                speech.setGeminiVoice(e.target.value);
               }}
               style={{
                 background: 'rgba(255, 255, 255, 0.1)',
@@ -231,12 +284,40 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
                 color: '#fff',
               }}
             >
-              {speech.voices.slice(0, 20).map((v) => (
-                <option key={v.voiceURI} value={v.voiceURI} style={{ color: '#111' }}>
-                  {v.name}
+              {GEMINI_VOICES.map((v) => (
+                <option key={v.id} value={v.id} style={{ color: '#111' }}>
+                  ✨ {v.label}
                 </option>
               ))}
             </select>
+          ) : (
+            speech.supported &&
+            speech.voices.length > 0 &&
+            speech.enabled && (
+              <select
+                aria-label="Host voice"
+                value={speech.selectedVoiceURI}
+                onChange={(e) => {
+                  unlockAudio();
+                  speech.setSelectedVoiceURI(e.target.value);
+                }}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.1)',
+                  border: '1px solid var(--border-subtle)',
+                  borderRadius: 'var(--radius-sm)',
+                  padding: '6px 10px',
+                  fontSize: '0.85rem',
+                  maxWidth: '185px',
+                  color: '#fff',
+                }}
+              >
+                {speech.voices.slice(0, 20).map((v) => (
+                  <option key={v.voiceURI} value={v.voiceURI} style={{ color: '#111' }}>
+                    {v.name}
+                  </option>
+                ))}
+              </select>
+            )
           )}
           {speech.supported && speech.enabled && (
             <button
@@ -318,6 +399,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
           <HostScoreboard
             round={room.state.round}
             players={players}
+            paused={Boolean(room.state.paused)}
             speak={speech.speak}
             onContinue={() => {
               unlockAudio();

@@ -259,28 +259,30 @@ h3,
   justify-content: center;
 }
 
-/* Host TV Stage */
+/* Host TV Stage — locked to 16:9 TV viewport with zero vertical scrolling */
 .host-shell {
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: 20px clamp(20px, 4vw, 48px);
-  gap: 20px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 14px clamp(18px, 3vw, 40px);
+  gap: 12px;
 }
 
 .host-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .host-code-badge {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 20px;
+  gap: 10px;
+  padding: 6px 16px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-bright);
@@ -288,8 +290,8 @@ h3,
 
 .host-code-letters {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  letter-spacing: 0.18em;
+  font-size: 1.5rem;
+  letter-spacing: 0.16em;
   color: var(--accent-gold);
 }
 
@@ -300,8 +302,10 @@ h3,
   justify-content: center;
   width: 100%;
   max-width: 1280px;
+  max-height: 100%;
   margin: 0 auto;
-  gap: 24px;
+  gap: clamp(10px, 2vh, 20px);
+  overflow: hidden;
 }
 
 .host-controls-bar {
@@ -309,29 +313,29 @@ h3,
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px 20px;
-  border-radius: var(--radius-lg);
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
   background: rgba(16, 9, 34, 0.85);
   border: 1px solid var(--border-subtle);
 }
 
 .host-prompt-banner {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.6rem);
-  line-height: 1.18;
+  font-size: clamp(1.5rem, 3.8vh, 2.9rem);
+  line-height: 1.15;
   text-align: center;
-  max-width: 1080px;
+  max-width: 1120px;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .host-timer-ring {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-size: clamp(1.7rem, 3.6vh, 2.8rem);
   font-weight: 700;
-  min-width: 104px;
+  min-width: 92px;
   text-align: center;
-  padding: 8px 22px;
+  padding: 6px 18px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid var(--accent-cyan);
@@ -358,10 +362,28 @@ h3,
 /* Host Lobby */
 .lobby-grid {
   display: grid;
-  grid-template-columns: minmax(280px, 380px) 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(250px, 300px) 1fr;
+  gap: 16px;
   width: 100%;
-  align-items: start;
+  height: 100%;
+  max-width: 1240px;
+  max-height: 100%;
+  align-items: stretch;
+}
+
+/* Fixed 4-column x 2-row grid for up to 8 players so lobby height never expands */
+.lobby-player-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  align-content: start;
+}
+
+@media (max-width: 780px) {
+  .lobby-player-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -371,24 +393,25 @@ h3,
 }
 
 .qr-panel {
-  padding: 28px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 10px;
   text-align: center;
 }
 
 .qr-frame {
   background: #fff;
-  padding: 14px;
-  border-radius: 20px;
+  padding: 10px;
+  border-radius: 16px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 .room-code-huge {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 6vw, 4.6rem);
+  font-size: clamp(2.4rem, 5vh, 3.8rem);
   letter-spacing: 0.22em;
   padding-left: 0.22em;
   color: var(--accent-gold);
@@ -397,16 +420,16 @@ h3,
 
 .player-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 10px;
   width: 100%;
 }
 
 .player-chip {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 10px;
+  padding: 8px 12px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-subtle);
@@ -419,13 +442,13 @@ h3,
 }
 
 .player-avatar {
-  width: 40px;
-  height: 40px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #140b27;
   flex-shrink: 0;
@@ -435,7 +458,7 @@ h3,
 .matchup-arena {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: 20px;
   width: 100%;
   max-width: 1120px;
 }
@@ -448,12 +471,12 @@ h3,
 
 .quip-card {
   position: relative;
-  padding: 32px 28px;
-  min-height: 220px;
+  padding: 20px 24px;
+  min-height: 155px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
   border: 2px solid var(--border-bright);
 }
 
@@ -464,7 +487,7 @@ h3,
 
 .quip-text {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  font-size: clamp(1.35rem, 3.1vh, 2.25rem);
   line-height: 1.2;
   word-break: break-word;
 }
@@ -473,15 +496,15 @@ h3,
   position: relative;
   background: linear-gradient(135deg, #ffc42e 0%, #ff9f1c 100%);
   color: #190d2e;
-  padding: 14px 20px;
-  border-radius: 20px 20px 20px 4px;
+  padding: 10px 16px;
+  border-radius: 16px 16px 16px 4px;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: clamp(0.95rem, 1.9vh, 1.1rem);
   box-shadow: 0 8px 24px rgba(255, 196, 46, 0.35);
 }
 
 .vote-bar-track {
-  height: 16px;
+  height: 12px;
   width: 100%;
   background: rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-pill);
@@ -496,27 +519,27 @@ h3,
 
 .sweep-banner {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(1.9rem, 4.4vh, 3.2rem);
   color: var(--accent-gold);
   text-shadow: 0 0 36px rgba(255, 196, 46, 0.8);
   letter-spacing: 0.08em;
 }
 
-/* Scoreboard */
+/* Scoreboard — 2 columns automatically when > 4 players so 8 players never scroll on TV */
 .scoreboard-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 10px;
   width: 100%;
-  max-width: 760px;
+  max-width: 960px;
 }
 
 .scoreboard-row {
   display: grid;
-  grid-template-columns: 52px 44px 1fr auto;
+  grid-template-columns: 44px 36px 1fr auto;
   align-items: center;
-  gap: 16px;
-  padding: 16px 24px;
+  gap: 12px;
+  padding: 10px 16px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-subtle);
@@ -673,4 +696,176 @@ h3,
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 18px;
   width: 100%;
+}
+
+/* ============================================================================
+   CLAUDE'S MARQUEE THEME (Late-Night Comedy Club Neon + Cream Answer Cards)
+   Activated via <html data-theme="claude">
+   ============================================================================ */
+:root[data-theme='claude'] {
+  --bg-deep: oklch(0.11 0.012 340);
+  --bg-stage: oklch(0.15 0.015 340);
+  --bg-card: oklch(0.21 0.02 340);
+  --bg-card-elevated: oklch(0.25 0.022 340);
+  --border-subtle: oklch(0.32 0.02 340);
+  --border-bright: oklch(0.45 0.03 340);
+
+  --text-primary: oklch(0.97 0.01 60);
+  --text-secondary: oklch(0.76 0.025 340);
+  --text-muted: oklch(0.62 0.025 340);
+
+  --accent-pink: oklch(0.7 0.22 350);
+  --accent-gold: oklch(0.76 0.18 55);
+  --accent-cyan: oklch(0.76 0.18 55);
+  --accent-green: oklch(0.76 0.17 150);
+
+  --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='claude'] html,
+:root[data-theme='claude'] body,
+:root[data-theme='claude'] #root {
+  background: radial-gradient(
+    ellipse 60% 70% at 50% -10%,
+    oklch(0.26 0.06 345),
+    oklch(0.15 0.015 340) 72%
+  );
+}
+
+:root[data-theme='claude'] h1,
+:root[data-theme='claude'] h2,
+:root[data-theme='claude'] .display-font,
+:root[data-theme='claude'] .host-prompt-banner {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 68%;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+}
+
+:root[data-theme='claude'] .brand-title {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: oklch(0.97 0.01 60);
+  text-shadow: 0 0 26px oklch(0.7 0.22 350 / 0.7);
+  filter: none;
+}
+
+:root[data-theme='claude'] .pill,
+:root[data-theme='claude'] .field-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+}
+
+:root[data-theme='claude'] .card {
+  background: oklch(0.19 0.018 340 / 0.94);
+  border: 1.5px solid oklch(0.32 0.02 340);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px oklch(0 0 0 / 0.42);
+}
+
+:root[data-theme='claude'] .btn-primary {
+  background: oklch(0.7 0.22 350);
+  color: oklch(0.97 0.01 60);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 14px;
+  box-shadow: 0 0 26px oklch(0.7 0.22 350 / 0.55);
+}
+
+:root[data-theme='claude'] .btn-gold {
+  background: oklch(0.76 0.18 55);
+  color: oklch(0.15 0.015 340);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 72%;
+  text-transform: uppercase;
+  border-radius: 14px;
+  box-shadow: 0 0 24px oklch(0.76 0.18 55 / 0.45);
+}
+
+:root[data-theme='claude'] .rating-chip.active {
+  background: oklch(0.7 0.22 350 / 0.22);
+  border-color: oklch(0.7 0.22 350);
+  color: oklch(0.97 0.01 60);
+}
+
+/* Signature Claude cream paper quip cards with dark ink */
+:root[data-theme='claude'] .quip-card {
+  background: oklch(0.96 0.015 60);
+  color: oklch(0.15 0.015 340);
+  border: 3px solid oklch(0.7 0.22 350 / 0.45);
+  border-radius: 20px;
+  box-shadow: 0 18px 50px oklch(0 0 0 / 0.45);
+}
+
+:root[data-theme='claude'] .quip-card.winner {
+  border-color: oklch(0.7 0.22 350);
+  box-shadow: 0 0 0 3px oklch(0.7 0.22 350), 0 0 36px oklch(0.7 0.22 350 / 0.5);
+}
+
+:root[data-theme='claude'] .quip-card .quip-text {
+  font-stretch: 100%;
+  text-transform: none;
+  font-weight: 800;
+  color: oklch(0.15 0.015 340);
+}
+
+:root[data-theme='claude'] .quip-card .pill {
+  background: oklch(0.15 0.015 340);
+  color: oklch(0.76 0.18 55);
+  border-color: transparent;
+}
+
+:root[data-theme='claude'] .quip-card .vote-bar-track {
+  background: oklch(0.88 0.02 60);
+}
+
+:root[data-theme='claude'] .host-comeback-bubble {
+  background: oklch(0.21 0.02 340);
+  color: oklch(0.97 0.01 60);
+  border: 2px solid oklch(0.76 0.18 55);
+  box-shadow: 0 0 22px oklch(0.76 0.18 55 / 0.4);
+}
+
+:root[data-theme='claude'] .host-timer-ring {
+  border: 4px solid oklch(0.76 0.18 55);
+  color: oklch(0.76 0.18 55);
+  background: oklch(0.14 0.015 340);
+  box-shadow: 0 0 24px oklch(0.76 0.18 55 / 0.45), inset 0 0 14px oklch(0.76 0.18 55 / 0.25);
+}
+
+:root[data-theme='claude'] .sweep-banner {
+  padding: 4px 24px;
+  border: 5px solid oklch(0.7 0.22 350);
+  border-radius: 14px;
+  background: oklch(0.15 0.015 340);
+  color: oklch(0.97 0.01 60);
+  text-shadow: 0 0 20px oklch(0.7 0.22 350);
+  box-shadow: 0 0 36px oklch(0.7 0.22 350 / 0.65);
+}
+
+:root[data-theme='claude'] .vote-choice-btn {
+  background: oklch(0.96 0.015 60);
+  color: oklch(0.15 0.015 340);
+  border: 3px solid oklch(0.7 0.22 350 / 0.5);
+  font-stretch: 100%;
+  text-transform: none;
+  font-weight: 800;
+}
+
+:root[data-theme='claude'] .scoreboard-row {
+  background: oklch(0.21 0.02 340);
+  border: 1.5px solid oklch(0.32 0.02 340);
+}
+
+:root[data-theme='claude'] .scoreboard-row.rank-1 {
+  border-color: oklch(0.76 0.18 55);
+  box-shadow: 0 0 22px oklch(0.76 0.18 55 / 0.35);
 }

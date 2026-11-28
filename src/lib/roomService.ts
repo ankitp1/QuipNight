@@ -47,6 +47,7 @@ export const DEFAULT_ROOM_SETTINGS: RoomSettings = {
   finalAnswerTimeSec: 90,
   finalVoteTimeSec: 30,
   useSafetyQuips: true,
+  theme: 'neon',
 };
 
 export function isRoomExpired(room: RoomData | null | undefined, nowMs = getEstimatedServerNow()): boolean {

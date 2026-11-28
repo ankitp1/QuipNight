@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { PlayerRecord, RoomData } from '../../types/game';
+import { useAutoAdvance } from '../../hooks/useAutoAdvance';
 import { useServerCountdown } from '../../hooks/useServerCountdown';
 import type { SpeechTone } from '../../hooks/useSpeech';
 import {
@@ -74,6 +75,15 @@ export function HostReveal({
     room.state.paused,
     room.state.pausedRemainingMs,
     step === 'VOTING' ? triggerFinishVoting : undefined
+  );
+
+  // Hands-free auto-advance after results (longer on SWEEP! so confetti + voice finish)
+  const resultsAutoSec = useAutoAdvance(
+    step === 'RESULTS' && Boolean(matchup),
+    matchup?.sweepWinner ? 9 : 7,
+    Boolean(room.state.paused),
+    `${round}-${idx}-${step}`,
+    onNextMatchup
   );
 
   // Reset guard on matchup change
@@ -354,7 +364,8 @@ export function HostReveal({
 
       {step === 'RESULTS' && (
         <button type="button" className="btn btn-gold btn-lg" onClick={onNextMatchup}>
-          {idx + 1 < matchups.length ? 'Next Matchup →' : 'See Scoreboard →'}
+          {idx + 1 < matchups.length ? 'Next Matchup →' : 'See Scoreboard →'}{' '}
+          {!room.state.paused && resultsAutoSec > 0 ? `(${resultsAutoSec}s)` : ''}
         </button>
       )}
     </div>

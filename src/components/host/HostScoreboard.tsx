@@ -1,20 +1,31 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { PlayerRecord } from '../../types/game';
+import { useAutoAdvance } from '../../hooks/useAutoAdvance';
 import type { SpeechTone } from '../../hooks/useSpeech';
 import { getScoreboardLine } from '../../lib/hostLines';
 
 interface HostScoreboardProps {
   round: number;
   players: PlayerRecord[];
+  paused: boolean;
   speak: (text: string, options?: { tone?: SpeechTone; queue?: boolean }) => void;
   onContinue: () => void;
   busy: boolean;
 }
 
-export function HostScoreboard({ round, players, speak, onContinue, busy }: HostScoreboardProps) {
+export function HostScoreboard({
+  round,
+  players,
+  paused,
+  speak,
+  onContinue,
+  busy,
+}: HostScoreboardProps) {
   // Start in previous-score order, then animate into new-score order after 600ms
   const [showUpdated, setShowUpdated] = useState(false);
+
+  const autoSec = useAutoAdvance(!busy, 9, paused, `scoreboard-${round}`, onContinue);
 
   const nextOrder = [...players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
@@ -94,8 +105,8 @@ export function HostScoreboard({ round, players, speak, onContinue, busy }: Host
         {busy
           ? 'Loading...'
           : round === 1
-          ? 'Start Round 2 (Double Points!) →'
-          : 'Start Final Round! →'}
+          ? `Start Round 2 (Double Points!) → ${!paused && autoSec > 0 ? `(${autoSec}s)` : ''}`
+          : `Start Final Round! → ${!paused && autoSec > 0 ? `(${autoSec}s)` : ''}`}
       </button>
     </div>
   );
