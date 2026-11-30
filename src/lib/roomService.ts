@@ -310,7 +310,11 @@ export async function startGame(code: string, room: RoomData): Promise<void> {
   await startRegularRound(code, room, 1);
 }
 
-export async function beginRevealPhase(code: string, room: RoomData): Promise<void> {
+export async function beginRevealPhase(code: string, fallbackRoom: RoomData): Promise<void> {
+  // Always read the freshest room snapshot from RTDB so no recently submitted answers are ever missed
+  const freshSnap = await get(ref(db, `rooms/${code}`));
+  const room = (freshSnap.val() as RoomData | null) ?? fallbackRoom;
+
   const round = room.state.round;
   const rawMatchups = room.matchups?.[String(round)] ?? [];
   const roundAnswers = room.answers?.[String(round)] ?? {};
@@ -367,7 +371,10 @@ export async function startMatchupVoting(code: string, room: RoomData): Promise<
   });
 }
 
-export async function finishMatchupVoting(code: string, room: RoomData): Promise<void> {
+export async function finishMatchupVoting(code: string, fallbackRoom: RoomData): Promise<void> {
+  const freshSnap = await get(ref(db, `rooms/${code}`));
+  const room = (freshSnap.val() as RoomData | null) ?? fallbackRoom;
+
   const round = room.state.round;
   const idx = room.state.revealIndex;
   const matchup = room.matchups?.[String(round)]?.[idx];
@@ -472,7 +479,9 @@ async function startFinalRound(code: string, room: RoomData): Promise<void> {
   });
 }
 
-export async function beginFinalReveal(code: string, room: RoomData): Promise<void> {
+export async function beginFinalReveal(code: string, fallbackRoom: RoomData): Promise<void> {
+  const freshSnap = await get(ref(db, `rooms/${code}`));
+  const room = (freshSnap.val() as RoomData | null) ?? fallbackRoom;
   if (!room.finalRound) return;
   const players = getActivePlayers(room);
   const prompt = getPromptById(room.finalRound.promptId);
@@ -514,7 +523,9 @@ export async function startFinalVoting(code: string, room: RoomData): Promise<vo
   });
 }
 
-export async function finishFinalVoting(code: string, room: RoomData): Promise<void> {
+export async function finishFinalVoting(code: string, fallbackRoom: RoomData): Promise<void> {
+  const freshSnap = await get(ref(db, `rooms/${code}`));
+  const room = (freshSnap.val() as RoomData | null) ?? fallbackRoom;
   if (!room.finalRound) return;
   const players = getActivePlayers(room);
   const scored = scoreFinalRound(

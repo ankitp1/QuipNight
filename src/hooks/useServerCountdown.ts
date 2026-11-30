@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getEstimatedServerNow } from '../lib/firebase';
 
 export function useServerCountdown(
@@ -7,6 +7,9 @@ export function useServerCountdown(
   pausedRemainingMs: number | null | undefined,
   onExpire?: () => void
 ): { remainingMs: number; remainingSec: number } {
+  const onExpireRef = useRef(onExpire);
+  onExpireRef.current = onExpire;
+
   const computeRemaining = (): number => {
     if (paused && typeof pausedRemainingMs === 'number') {
       return Math.max(0, pausedRemainingMs);
@@ -25,7 +28,7 @@ export function useServerCountdown(
       setRemainingMs(next);
       if (!paused && typeof deadlineAt === 'number' && next <= 0 && !fired) {
         fired = true;
-        onExpire?.();
+        onExpireRef.current?.();
       }
     };
 

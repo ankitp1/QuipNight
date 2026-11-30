@@ -41,9 +41,8 @@ export function HostAnswering({
     };
   });
 
-  const connectedPlayers = playerProgress.filter((item) => item.player.connected);
-  const allConnectedDone =
-    connectedPlayers.length > 0 && connectedPlayers.every((item) => item.done);
+  const allActiveDone =
+    playerProgress.length > 0 && playerProgress.every((item) => item.done);
 
   const fireAdvance = () => {
     if (triggeredRef.current) return;
@@ -80,12 +79,12 @@ export function HostAnswering({
   }, [remainingSec, room.state.paused, soundEnabled, speak]);
 
   useEffect(() => {
-    if (allConnectedDone && !room.state.paused) {
+    if (allActiveDone && !room.state.paused) {
       const t = window.setTimeout(fireAdvance, 900);
       return () => window.clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allConnectedDone, room.state.paused]);
+  }, [allActiveDone, room.state.paused]);
 
   return (
     <div className="host-stage">
