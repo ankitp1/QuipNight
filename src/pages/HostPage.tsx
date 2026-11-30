@@ -24,7 +24,6 @@ import {
 import { clearHostSession, loadHostSession, saveHostSession } from '../lib/storage';
 import type { RoomData } from '../types/game';
 import { useSpeech } from '../hooks/useSpeech';
-import { GEMINI_VOICES } from '../lib/geminiTts';
 import { unlockAudio } from '../lib/soundEffects';
 import { HostLobby } from '../components/host/HostLobby';
 import { HostAnswering } from '../components/host/HostAnswering';
@@ -283,13 +282,13 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
           >
             {activeTheme === 'claude' ? '🎬 Claude UI' : '🎨 Neon UI'}
           </button>
-          {speech.geminiEnabled && speech.enabled ? (
+          {speech.supported && speech.voices.length > 0 && speech.enabled && (
             <select
-              aria-label="AI Host voice"
-              value={speech.geminiVoice}
+              aria-label="Host voice"
+              value={speech.selectedVoiceURI}
               onChange={(e) => {
                 unlockAudio();
-                speech.setGeminiVoice(e.target.value);
+                speech.setSelectedVoiceURI(e.target.value);
               }}
               style={{
                 background: 'rgba(255, 255, 255, 0.1)',
@@ -301,40 +300,12 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
                 color: '#fff',
               }}
             >
-              {GEMINI_VOICES.map((v) => (
-                <option key={v.id} value={v.id} style={{ color: '#111' }}>
-                  ✨ {v.label}
+              {speech.voices.slice(0, 20).map((v) => (
+                <option key={v.voiceURI} value={v.voiceURI} style={{ color: '#111' }}>
+                  {v.name}
                 </option>
               ))}
             </select>
-          ) : (
-            speech.supported &&
-            speech.voices.length > 0 &&
-            speech.enabled && (
-              <select
-                aria-label="Host voice"
-                value={speech.selectedVoiceURI}
-                onChange={(e) => {
-                  unlockAudio();
-                  speech.setSelectedVoiceURI(e.target.value);
-                }}
-                style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-sm)',
-                  padding: '6px 10px',
-                  fontSize: '0.85rem',
-                  maxWidth: '185px',
-                  color: '#fff',
-                }}
-              >
-                {speech.voices.slice(0, 20).map((v) => (
-                  <option key={v.voiceURI} value={v.voiceURI} style={{ color: '#111' }}>
-                    {v.name}
-                  </option>
-                ))}
-              </select>
-            )
           )}
           {speech.supported && speech.enabled && (
             <button

@@ -1,13 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  GEMINI_VOICES,
-  geminiSpeechPlayer,
-  isGeminiTtsConfigured,
-} from '../lib/geminiTts';
 
 export type SpeechTone = 'normal' | 'hype' | 'quip' | 'dramatic';
-
-const GEMINI_VOICE_STORAGE_KEY = 'quipnight_gemini_voice_v1';
 
 interface AndroidTtsBridge {
   isReady: () => boolean;
@@ -47,7 +40,7 @@ function scoreVoice(v: SpeechSynthesisVoice): number {
   else return -1;
 
   if (/^en[-_]US/i.test(v.lang)) score += 15;
-  if (!v.localService) score += 10; // cloud/enhanced voices often sound livelier
+  if (!v.localService) score += 10;
 
   for (let i = 0; i < PREFERRED_VOICE_PATTERNS.length; i++) {
     if (PREFERRED_VOICE_PATTERNS[i].test(v.name)) {
@@ -80,21 +73,11 @@ function getToneParams(tone: SpeechTone): { rate: number; pitch: number } {
 }
 
 export function useSpeech() {
-  const geminiEnabled = isGeminiTtsConfigured();
   const hasAndroidTts = Boolean(getAndroidTts());
   const supported =
-    geminiEnabled ||
-    hasAndroidTts ||
-    (typeof window !== 'undefined' && 'speechSynthesis' in window);
+    hasAndroidTts || (typeof window !== 'undefined' && 'speechSynthesis' in window);
   const [enabled, setEnabled] = useState<boolean>(true);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [geminiVoice, setGeminiVoiceState] = useState<string>(() => {
-    try {
-      return localStorage.getItem(GEMINI_VOICE_STORAGE_KEY) || GEMINI_VOICES[0].id;
-    } catch {
-      return GEMINI_VOICES[0].id;
-    }
-  });
   const [selectedVoiceURI, setSelectedVoiceURIState] = useState<string>(() => {
     try {
       return localStorage.getItem(VOICE_STORAGE_KEY) ?? '';
@@ -106,8 +89,6 @@ export function useSpeech() {
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const selectedURIRef = useRef<string>(selectedVoiceURI);
   selectedURIRef.current = selectedVoiceURI;
-  const geminiVoiceRef = useRef<string>(geminiVoice);
-  geminiVoiceRef.current = geminiVoice;
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -152,18 +133,7 @@ export function useSpeech() {
     }
   }, []);
 
-  const setGeminiVoice = useCallback((voiceId: string) => {
-    setGeminiVoiceState(voiceId);
-    geminiVoiceRef.current = voiceId;
-    try {
-      localStorage.setItem(GEMINI_VOICE_STORAGE_KEY, voiceId);
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
   const stop = useCallback(() => {
-    geminiSpeechPlayer.stop();
     const androidTts = getAndroidTts();
     if (androidTts) {
       try {
@@ -177,8 +147,12 @@ export function useSpeech() {
     }
   }, []);
 
-  const speakNativeFallback = useCallback(
-    (spoken: string, tone: SpeechTone, queue: boolean) => {
+  const speak = useCallback(
+    (text: string, options?: { tone?: SpeechTone; queue?: boolean }) => {
+      if (!supported || !enabled || !text.trim()) return;
+      const spoken = text.replace(/_{2,}/g, 'blank');
+      const tone = options?.tone ?? 'normal';
+      const queue = Boolean(options?.queue);
       const { rate, pitch } = getToneParams(tone);
 
       const androidTts = getAndroidTts();
@@ -215,27 +189,7 @@ export function useSpeech() {
 
       synth.speak(utterance);
     },
-    []
-  );
-
-  const speak = useCallback(
-    (text: string, options?: { tone?: SpeechTone; queue?: boolean }) => {
-      if (!supported || !enabled || !text.trim()) return;
-      const spoken = text.replace(/_{2,}/g, 'blank');
-      const tone = options?.tone ?? 'normal';
-      const queue = Boolean(options?.queue);
-
-      // Prefer Gemini 2.5 Flash TTS when VITE_GEMINI_API_KEY is configured
-      if (geminiEnabled) {
-        geminiSpeechPlayer.enqueue(spoken, tone, geminiVoiceRef.current, !queue, () =>
-          speakNativeFallback(spoken, tone, queue)
-        );
-        return;
-      }
-
-      speakNativeFallback(spoken, tone, queue);
-    },
-    [supported, enabled, geminiEnabled, speakNativeFallback]
+    [supported, enabled]
   );
 
   useEffect(() => {
@@ -246,9 +200,6 @@ export function useSpeech() {
 
   return {
     supported,
-    geminiEnabled,
-    geminiVoice,
-    setGeminiVoice,
     enabled,
     setEnabled,
     voices,

@@ -1,6 +1,6 @@
 # Quip Night
 
-A private, local-multiplayer party game built for the living-room TV and phones — powered by **Vite + React + TypeScript**, **Firebase Realtime Database**, **Firebase Anonymous Auth**, **Firebase Hosting**, **Gemini 2.5 Flash TTS**, and a sideloadable **Chromecast / Android TV APK**.
+A private, local-multiplayer party game built for the living-room TV and phones — powered by **Vite + React + TypeScript**, **Firebase Realtime Database**, **Firebase Anonymous Auth**, **Firebase Hosting**, and a sideloadable **Chromecast / Android TV APK**.
 
 Throw the stage up on your TV (or Chromecast), have 3 to 8 friends scan the QR code on their phones, and battle head-to-head with your funniest answers — no accounts, no app installs on phones, and no room codes to type.
 
@@ -48,11 +48,9 @@ LOBBY
 
 ## Key Features
 
-- **Enthusiastic AI Host Voice (Gemini 2.5 Flash TTS)**:
-  - Uses `gemini-2.5-flash-preview-tts` with tone-directed comedy game-show host prompts (`hype`, `quip`, `dramatic`, `normal`) decoded directly to Web Audio PCM for crisp TV playback.
-  - Choose between 4 host personas right in the TV top bar: **✨ Puck (Upbeat Host)**, **✨ Fenrir (Hype Announcer)**, **✨ Kore (Sassy Host)**, and **✨ Charon (Smooth MC)**.
+- **Live Host Voice & Game-Show SFX**:
+  - Speaks round intros, prompts, answers, Host Quip comebacks, sweeps, and champion announcements via native Chromecast `AndroidTTS` or the browser Web Speech API (with a voice picker in desktop browsers).
   - Paired with zero-dependency Web Audio API game-show SFX (join pops, round fanfares, reveal slams, comeback zings, countdown ticks, sweep arpeggios, and champion fanfare).
-  - Automatically falls back to native Chromecast `AndroidTTS` or browser Web Speech API if no Gemini API key is configured or if offline.
 - **Live Theme Toggle (Neon UI ⇄ Claude UI)**:
   - Toggle between **🎨 Neon UI** (midnight plum, rounded `Fredoka` display, glowing gradients) and **🎬 Claude UI** (late-night comedy-club marquee with condensed uppercase `Archivo`, `JetBrains Mono` labels, and warm cream paper answer cards).
   - Synced via Firebase so switching on the TV updates every connected phone in real time.
@@ -126,7 +124,6 @@ adb install -r app/build/outputs/apk/release/app-release.apk
    cp .env.example .env.local
    ```
    - Set `VITE_USE_EMULATORS=true` for local emulators, or fill in your Firebase web config and set `VITE_USE_EMULATORS=false` for live Firebase.
-   - *(Optional)* Add `VITE_GEMINI_API_KEY=...` (free key from [Google AI Studio](https://aistudio.google.com/apikey)) to enable the Gemini 2.5 Flash AI host voice.
 
 3. Start Firebase Emulators (Auth `:9099`, Realtime Database `:9000`, Emulator UI `:4000`):
    ```bash
