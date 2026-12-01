@@ -259,4 +259,38 @@ describe('Quip Night RTDB Security Rules', () => {
     // Player still cannot tamper with their own score on reconnect
     await assertFails(update(ref(p1Db, `rooms/${ROOM}/players/player-1`), { score: 9999 }));
   });
+
+  it('allows players to log structured error diagnostics and request a timeout grace extension', async () => {
+    const p1Db = testEnv.authenticatedContext('player-1').database(DB_URL);
+
+    // Append-only error diagnostic log -> allowed
+    await assertSucceeds(
+      set(ref(p1Db, `rooms/${ROOM}/errorLogs/log-1`), {
+        device: 'phone',
+        uid: 'player-1',
+        action: 'submitMatchupVote',
+        errorCode: 'PERMISSION_DENIED',
+        message: 'Permission denied',
+        diagnosis: 'Author attempted to vote on their own matchup',
+        createdAt: Date.now(),
+      })
+    );
+
+    // Overwriting an existing error log -> blocked
+    await assertFails(
+      set(ref(p1Db, `rooms/${ROOM}/errorLogs/log-1`), {
+        device: 'phone',
+        uid: 'player-1',
+        action: 'tamper',
+        errorCode: 'UNKNOWN',
+        message: 'tamper',
+        diagnosis: 'tamper',
+        createdAt: Date.now(),
+      })
+    );
+
+    // Player can request a "still here" timeout extension for themselves, not for others
+    await assertSucceeds(set(ref(p1Db, `rooms/${ROOM}/extensionRequests/player-1`), Date.now()));
+    await assertFails(set(ref(p1Db, `rooms/${ROOM}/extensionRequests/player-2`), Date.now()));
+  });
 });

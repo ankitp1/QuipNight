@@ -292,6 +292,7 @@ async function startRegularRound(code: string, room: RoomData, round: 1 | 2): Pr
     ...usedUpdates,
     [`assignments/${round}`]: assignmentMap,
     [`matchups/${round}`]: matchupRecords,
+    extensionRequests: null,
     state: {
       phase: 'ANSWERING',
       round,
@@ -302,6 +303,8 @@ async function startRegularRound(code: string, room: RoomData, round: 1 | 2): Pr
       paused: false,
       pausedRemainingMs: null,
       answerRevealCount: 0,
+      awaitingCheckIn: false,
+      graceUsed: false,
     },
   });
 }
@@ -362,12 +365,15 @@ export async function setAnswerRevealCount(code: string, count: number): Promise
 
 export async function startMatchupVoting(code: string, room: RoomData): Promise<void> {
   const deadlineAt = getEstimatedServerNow() + room.settings.voteTimeSec * 1000;
-  await update(ref(db, `rooms/${code}/state`), {
-    revealStep: 'VOTING',
-    answerRevealCount: 2,
-    deadlineAt,
-    paused: false,
-    pausedRemainingMs: null,
+  await update(ref(db, `rooms/${code}`), {
+    extensionRequests: null,
+    'state/revealStep': 'VOTING',
+    'state/answerRevealCount': 2,
+    'state/deadlineAt': deadlineAt,
+    'state/paused': false,
+    'state/pausedRemainingMs': null,
+    'state/awaitingCheckIn': false,
+    'state/graceUsed': false,
   });
 }
 
@@ -620,4 +626,41 @@ export async function submitFinalVotes(
     votes,
     votedAt: serverTimestamp(),
   });
+}
+
+/**
+ * Enters a brief "Are you still there?" check-in window before timing out a phase,
+ * so slow or distracted players can tap "Still here!" instead of losing their turn.
+ */
+export async function enterTimeoutCheckIn(code: string, checkInSec = 15): Promise<void> {
+  const deadlineAt = getEstimatedServerNow() + checkInSec * 1000;
+  await update(ref(db, `rooms/${code}`), {
+    extensionRequests: null,
+    'state/awaitingCheckIn': true,
+    'state/deadlineAt': deadlineAt,
+    'state/paused': false,
+    'state/pausedRemainingMs': null,
+  });
+}
+
+/**
+ * Grants a one-time +extraSec grace extension after a player confirms they are still there.
+ */
+export async function grantGraceExtension(code: string, extraSec = 30): Promise<void> {
+  const deadlineAt = getEstimatedServerNow() + extraSec * 1000;
+  await update(ref(db, `rooms/${code}`), {
+    extensionRequests: null,
+    'state/awaitingCheckIn': false,
+    'state/graceUsed': true,
+    'state/deadlineAt': deadlineAt,
+    'state/paused': false,
+    'state/pausedRemainingMs': null,
+  });
+}
+
+/**
+ * Player phone taps "I'm still here / still typing!" during a timeout check-in.
+ */
+export async function requestGraceExtension(code: string, uid: string): Promise<void> {
+  await set(ref(db, `rooms/${code}/extensionRequests/${uid}`), serverTimestamp());
 }

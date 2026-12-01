@@ -11,6 +11,8 @@ interface HostAnsweringProps {
   players: PlayerRecord[];
   speak: (text: string, options?: { tone?: SpeechTone; queue?: boolean }) => void;
   soundEnabled: boolean;
+  onEnterCheckIn: () => void;
+  onGrantExtension: () => void;
   onAllDoneOrTimeout: () => void;
 }
 
@@ -19,12 +21,17 @@ export function HostAnswering({
   players,
   speak,
   soundEnabled,
+  onEnterCheckIn,
+  onGrantExtension,
   onAllDoneOrTimeout,
 }: HostAnsweringProps) {
   const triggeredRef = useRef(false);
   const warnedTenSecRef = useRef(false);
   const lastTickSecRef = useRef<number | null>(null);
   const round = room.state.round;
+  const awaitingCheckIn = Boolean(room.state.awaitingCheckIn);
+  const graceUsed = Boolean(room.state.graceUsed);
+  const extensionRequestCount = Object.keys(room.extensionRequests ?? {}).length;
   const assignments = room.assignments?.[String(round)] ?? {};
   const roundAnswers = room.answers?.[String(round)] ?? {};
 
@@ -50,12 +57,31 @@ export function HostAnswering({
     onAllDoneOrTimeout();
   };
 
+  const handleTimerExpire = () => {
+    if (allActiveDone || awaitingCheckIn || graceUsed) {
+      fireAdvance();
+      return;
+    }
+    // Check with unfinished players if they are still there before timing out
+    speak('Time is up! Still typing? Tap your phone for 30 extra seconds!', { tone: 'hype' });
+    onEnterCheckIn();
+  };
+
   const { remainingSec } = useServerCountdown(
     room.state.deadlineAt,
     room.state.paused,
     room.state.pausedRemainingMs,
-    fireAdvance
+    handleTimerExpire
   );
+
+  // If any player taps "I'm still typing!" during check-in, automatically grant +30s
+  useEffect(() => {
+    if (awaitingCheckIn && extensionRequestCount > 0) {
+      speak('Got it! Adding 30 extra seconds on the clock!', { tone: 'hype' });
+      onGrantExtension();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [awaitingCheckIn, extensionRequestCount]);
 
   useEffect(() => {
     triggeredRef.current = false;
@@ -93,10 +119,26 @@ export function HostAnswering({
         <span className="pill pill-gold">{round === 1 ? '1,000 pts / matchup' : 'DOUBLE POINTS — 2,000 pts'}</span>
       </div>
 
-      <h1 className="host-prompt-banner">Answer the 2 prompts on your phone!</h1>
+      <h1 className="host-prompt-banner">
+        {awaitingCheckIn
+          ? 'Still typing? Tap your phone for +30s!'
+          : 'Answer the 2 prompts on your phone!'}
+      </h1>
 
-      <div className={`host-timer-ring ${remainingSec <= 15 && !room.state.paused ? 'urgent' : ''}`}>
-        {room.state.paused ? 'PAUSED' : `${remainingSec}s`}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div className={`host-timer-ring ${remainingSec <= 15 && !room.state.paused ? 'urgent' : ''}`}>
+          {room.state.paused ? 'PAUSED' : `${remainingSec}s`}
+        </div>
+        {awaitingCheckIn && (
+          <>
+            <button type="button" className="btn btn-gold" onClick={onGrantExtension}>
+              +30s Extra Time
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={fireAdvance}>
+              Continue Now →
+            </button>
+          </>
+        )}
       </div>
 
       <div className="player-grid" style={{ maxWidth: '960px', marginTop: '12px' }}>

@@ -52,6 +52,18 @@
               }
             }
           }
+        },
+        "extensionRequests": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('players').child($uid).exists() && root.child('rooms').child($code).child('players').child($uid).child('kicked').val() !== true",
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "errorLogs": {
+          "$logId": {
+            ".write": "auth != null && !data.exists() && root.child('rooms').child($code).exists()",
+            ".validate": "newData.hasChildren(['device', 'action', 'errorCode', 'message', 'diagnosis', 'createdAt']) && newData.child('message').isString() && newData.child('message').val().length <= 300 && newData.child('diagnosis').isString() && newData.child('diagnosis').val().length <= 400"
+          }
         }
       }
     }

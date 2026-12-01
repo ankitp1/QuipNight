@@ -4,11 +4,13 @@ import {
   attachPlayerPresence,
   getActivePlayers,
   joinRoomAsPlayer,
+  requestGraceExtension,
   submitAnswer,
   submitFinalVotes,
   submitMatchupVote,
   subscribeRoom,
 } from '../lib/roomService';
+import { logGameError } from '../lib/errorLogger';
 import {
   clearDraftAnswer,
   clearPlayerSession,
@@ -295,7 +297,16 @@ export function PlayPage({
       clearDraftAnswer(activeCode, round, nextUnansweredId);
       setDraftAnswer('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to submit answer.');
+      const diag = await logGameError({
+        roomCode: activeCode,
+        device: 'phone',
+        uid,
+        action: 'submitAnswer',
+        error: err,
+        room,
+        targetPath: `rooms/${activeCode}/answers/${round}/${nextUnansweredId}/${uid}`,
+      });
+      setError(diag.diagnosis);
     } finally {
       setSubmitting(false);
     }
@@ -323,7 +334,16 @@ export function PlayPage({
       clearDraftAnswer(activeCode, 3, finalPromptId);
       setDraftAnswer('');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to submit final quip.');
+      const diag = await logGameError({
+        roomCode: activeCode,
+        device: 'phone',
+        uid,
+        action: 'submitAnswer',
+        error: err,
+        room,
+        targetPath: `rooms/${activeCode}/answers/3/${finalPromptId}/${uid}`,
+      });
+      setError(diag.diagnosis);
     } finally {
       setSubmitting(false);
     }
@@ -347,7 +367,16 @@ export function PlayPage({
     try {
       await submitMatchupVote(activeCode, round, room.state.revealIndex, uid, choice);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not cast vote.');
+      const diag = await logGameError({
+        roomCode: activeCode,
+        device: 'phone',
+        uid,
+        action: 'submitMatchupVote',
+        error: err,
+        room,
+        targetPath: `rooms/${activeCode}/votes/${round}/${room.state.revealIndex}/${uid}`,
+      });
+      setError(diag.diagnosis);
     } finally {
       setSubmitting(false);
     }
@@ -378,7 +407,16 @@ export function PlayPage({
     try {
       await submitFinalVotes(activeCode, uid, expanded);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not submit final votes.');
+      const diag = await logGameError({
+        roomCode: activeCode,
+        device: 'phone',
+        uid,
+        action: 'submitFinalVotes',
+        error: err,
+        room,
+        targetPath: `rooms/${activeCode}/finalVotes/${uid}`,
+      });
+      setError(diag.diagnosis);
     } finally {
       setSubmitting(false);
     }
@@ -428,6 +466,31 @@ export function PlayPage({
             Reconnecting to the game... your progress is safe.
           </div>
         )}
+        {room.state.awaitingCheckIn &&
+          ((phase === 'ANSWERING' && !isAudience && Boolean(nextUnansweredId)) ||
+            (phase === 'REVEAL' &&
+              room.state.revealStep === 'VOTING' &&
+              !isMyMatchup &&
+              !myMatchupVote)) && (
+            <button
+              type="button"
+              className="btn btn-gold btn-lg"
+              onClick={() => {
+                void requestGraceExtension(activeCode, uid).catch((err) =>
+                  logGameError({
+                    roomCode: activeCode,
+                    device: 'phone',
+                    uid,
+                    action: 'requestGraceExtension',
+                    error: err,
+                    room,
+                  })
+                );
+              }}
+            >
+              ✋ Still here! Tap for more time
+            </button>
+          )}
         {error && <div className="error-box">{error}</div>}
 
         {/* LOBBY */}

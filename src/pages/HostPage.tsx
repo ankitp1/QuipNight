@@ -7,11 +7,13 @@ import {
   beginRevealPhase,
   createRoom,
   DEFAULT_ROOM_SETTINGS,
+  enterTimeoutCheckIn,
   finishFinalVoting,
   finishGame,
   finishMatchupVoting,
   getActivePlayers,
   getAudienceMembers,
+  grantGraceExtension,
   kickPlayer,
   setAnswerRevealCount,
   startFinalVoting,
@@ -21,6 +23,7 @@ import {
   togglePauseTimer,
   updateRoomSettings,
 } from '../lib/roomService';
+import { logGameError } from '../lib/errorLogger';
 import { clearHostSession, loadHostSession, saveHostSession } from '../lib/storage';
 import type { RoomData } from '../types/game';
 import { useSpeech } from '../hooks/useSpeech';
@@ -41,6 +44,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showManagePlayers, setShowManagePlayers] = useState(false);
+  const [showErrorLogs, setShowErrorLogs] = useState(false);
   const creatingRef = useRef(false);
 
   const speech = useSpeech();
@@ -125,17 +129,55 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
     return () => unsub();
   }, [roomCode, hostUid, initNewRoom]);
 
-  const runAction = async (fn: () => Promise<void>) => {
+  const runAction = async (actionName: string, fn: () => Promise<void>) => {
     setBusy(true);
     setError(null);
     try {
       await fn();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Action failed.');
+      const diag = await logGameError({
+        roomCode,
+        device: 'host',
+        uid: hostUid,
+        action: `host:${actionName}`,
+        error: err,
+        room,
+      });
+      setError(`${diag.errorCode}: ${diag.diagnosis}`);
     } finally {
       setBusy(false);
     }
   };
+
+  // Capture uncaught runtime errors on Host TV into structured telemetry
+  useEffect(() => {
+    const onErr = (ev: ErrorEvent) => {
+      void logGameError({
+        roomCode,
+        device: 'host',
+        uid: hostUid,
+        action: 'host:windowError',
+        error: ev.error ?? ev.message,
+        room,
+      });
+    };
+    const onRej = (ev: PromiseRejectionEvent) => {
+      void logGameError({
+        roomCode,
+        device: 'host',
+        uid: hostUid,
+        action: 'host:unhandledRejection',
+        error: ev.reason,
+        room,
+      });
+    };
+    window.addEventListener('error', onErr);
+    window.addEventListener('unhandledrejection', onRej);
+    return () => {
+      window.removeEventListener('error', onErr);
+      window.removeEventListener('unhandledrejection', onRej);
+    };
+  }, [roomCode, hostUid, room]);
 
   if (loading) {
     return (
@@ -214,33 +256,37 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
 
   const handleSkipOrAdvance = () => {
     if (phase === 'ANSWERING') {
-      runAction(() => beginRevealPhase(roomCode, room));
+      runAction('beginRevealPhase', () => beginRevealPhase(roomCode, room));
     } else if (phase === 'REVEAL') {
       if (room.state.revealStep === 'SHOW_ANSWERS') {
         if ((room.state.answerRevealCount ?? 0) < 2) {
-          runAction(() => setAnswerRevealCount(roomCode, 2));
+          runAction('setAnswerRevealCount', () => setAnswerRevealCount(roomCode, 2));
         } else {
-          runAction(() => startMatchupVoting(roomCode, room));
+          runAction('startMatchupVoting', () => startMatchupVoting(roomCode, room));
         }
       } else if (room.state.revealStep === 'VOTING') {
-        runAction(() => finishMatchupVoting(roomCode, room));
+        runAction('finishMatchupVoting', () => finishMatchupVoting(roomCode, room));
       } else {
-        runAction(() => advanceAfterMatchupResults(roomCode, room));
+        runAction('advanceAfterMatchupResults', () => advanceAfterMatchupResults(roomCode, room));
       }
     } else if (phase === 'SCOREBOARD') {
-      runAction(() => advanceFromScoreboard(roomCode, room));
+      runAction('advanceFromScoreboard', () => advanceFromScoreboard(roomCode, room));
     } else if (phase === 'FINAL_ROUND') {
       if (room.state.finalStep === 'ANSWERING') {
-        runAction(() => beginFinalReveal(roomCode, room));
+        runAction('beginFinalReveal', () => beginFinalReveal(roomCode, room));
       } else if (room.state.finalStep === 'SHOW_ANSWERS') {
-        runAction(() => startFinalVoting(roomCode, room));
+        runAction('startFinalVoting', () => startFinalVoting(roomCode, room));
       } else if (room.state.finalStep === 'VOTING') {
-        runAction(() => finishFinalVoting(roomCode, room));
+        runAction('finishFinalVoting', () => finishFinalVoting(roomCode, room));
       } else {
-        runAction(() => finishGame(roomCode));
+        runAction('finishGame', () => finishGame(roomCode));
       }
     }
   };
+
+  const errorLogList = Object.entries(room.errorLogs ?? {})
+    .map(([id, entry]) => ({ id, ...entry }))
+    .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
 
   return (
     <div className="host-shell">
@@ -274,7 +320,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             className="btn btn-secondary btn-sm"
             onClick={() => {
               const nextTheme = activeTheme === 'claude' ? 'neon' : 'claude';
-              runAction(() =>
+              runAction('toggleTheme', () =>
                 updateRoomSettings(roomCode, { ...room.settings, theme: nextTheme })
               );
             }}
@@ -349,11 +395,11 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             players={players}
             audience={audience}
             soundEnabled={speech.enabled}
-            onUpdateSettings={(s) => runAction(() => updateRoomSettings(roomCode, s))}
-            onKickPlayer={(pid) => runAction(() => kickPlayer(roomCode, pid))}
+            onUpdateSettings={(s) => runAction('updateRoomSettings', () => updateRoomSettings(roomCode, s))}
+            onKickPlayer={(pid) => runAction('kickPlayer', () => kickPlayer(roomCode, pid))}
             onStartGame={() => {
               unlockAudio();
-              runAction(() => startGame(roomCode, room));
+              runAction('startGame', () => startGame(roomCode, room));
             }}
             busy={busy}
           />
@@ -365,7 +411,9 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             players={players}
             speak={speech.speak}
             soundEnabled={speech.enabled}
-            onAllDoneOrTimeout={() => runAction(() => beginRevealPhase(roomCode, room))}
+            onEnterCheckIn={() => runAction('enterTimeoutCheckIn', () => enterTimeoutCheckIn(roomCode, 15))}
+            onGrantExtension={() => runAction('grantGraceExtension', () => grantGraceExtension(roomCode, 30))}
+            onAllDoneOrTimeout={() => runAction('beginRevealPhase', () => beginRevealPhase(roomCode, room))}
           />
         )}
 
@@ -377,9 +425,11 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             speak={speech.speak}
             soundEnabled={speech.enabled}
             onSetRevealCount={(c) => setAnswerRevealCount(roomCode, c)}
-            onStartVoting={() => runAction(() => startMatchupVoting(roomCode, room))}
-            onFinishVoting={() => runAction(() => finishMatchupVoting(roomCode, room))}
-            onNextMatchup={() => runAction(() => advanceAfterMatchupResults(roomCode, room))}
+            onStartVoting={() => runAction('startMatchupVoting', () => startMatchupVoting(roomCode, room))}
+            onEnterVoteCheckIn={() => runAction('enterVoteCheckIn', () => enterTimeoutCheckIn(roomCode, 15))}
+            onGrantVoteExtension={() => runAction('grantVoteExtension', () => grantGraceExtension(roomCode, 15))}
+            onFinishVoting={() => runAction('finishMatchupVoting', () => finishMatchupVoting(roomCode, room))}
+            onNextMatchup={() => runAction('advanceAfterMatchupResults', () => advanceAfterMatchupResults(roomCode, room))}
           />
         )}
 
@@ -391,7 +441,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             speak={speech.speak}
             onContinue={() => {
               unlockAudio();
-              runAction(() => advanceFromScoreboard(roomCode, room));
+              runAction('advanceFromScoreboard', () => advanceFromScoreboard(roomCode, room));
             }}
             busy={busy}
           />
@@ -404,10 +454,10 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
             audience={audience}
             speak={speech.speak}
             soundEnabled={speech.enabled}
-            onBeginFinalReveal={() => runAction(() => beginFinalReveal(roomCode, room))}
-            onStartFinalVoting={() => runAction(() => startFinalVoting(roomCode, room))}
-            onFinishFinalVoting={() => runAction(() => finishFinalVoting(roomCode, room))}
-            onFinishGame={() => runAction(() => finishGame(roomCode))}
+            onBeginFinalReveal={() => runAction('beginFinalReveal', () => beginFinalReveal(roomCode, room))}
+            onStartFinalVoting={() => runAction('startFinalVoting', () => startFinalVoting(roomCode, room))}
+            onFinishFinalVoting={() => runAction('finishFinalVoting', () => finishFinalVoting(roomCode, room))}
+            onFinishGame={() => runAction('finishGame', () => finishGame(roomCode))}
           />
         )}
 
@@ -435,7 +485,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
               type="button"
               className="btn btn-secondary btn-sm"
               disabled={busy}
-              onClick={() => runAction(() => togglePauseTimer(roomCode, room))}
+              onClick={() => runAction('togglePauseTimer', () => togglePauseTimer(roomCode, room))}
             >
               {room.state.paused ? '▶ Resume Timer' : '⏸ Pause Timer'}
             </button>
@@ -461,6 +511,16 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
               👥 {showManagePlayers ? 'Hide Players' : 'Kick Player'}
             </button>
           )}
+
+          {errorLogList.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-danger btn-sm"
+              onClick={() => setShowErrorLogs((v) => !v)}
+            >
+              ⚠ {errorLogList.length} Log{errorLogList.length === 1 ? '' : 's'}
+            </button>
+          )}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -469,7 +529,7 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
               type="button"
               className="btn btn-danger btn-sm"
               disabled={busy}
-              onClick={() => runAction(() => finishGame(roomCode))}
+              onClick={() => runAction('finishGame', () => finishGame(roomCode))}
             >
               End Game
             </button>
@@ -503,10 +563,32 @@ export function HostPage({ onNavigate }: { onNavigate: (path: string) => void })
                 key={p.id}
                 type="button"
                 className="btn btn-danger btn-sm"
-                onClick={() => runAction(() => kickPlayer(roomCode, p.id))}
+                onClick={() => runAction('kickPlayer', () => kickPlayer(roomCode, p.id))}
               >
                 Kick {p.name} ✕
               </button>
+            ))}
+          </div>
+        )}
+
+        {showErrorLogs && errorLogList.length > 0 && (
+          <div
+            style={{
+              width: '100%',
+              maxHeight: '140px',
+              overflowY: 'auto',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '6px',
+              paddingTop: '8px',
+              borderTop: '1px solid var(--border-subtle)',
+              fontSize: '0.8rem',
+            }}
+          >
+            {errorLogList.slice(0, 6).map((log) => (
+              <div key={log.id} style={{ color: '#ffb3ba' }}>
+                <strong>[{log.device.toUpperCase()} • {log.errorCode}]</strong> {log.action}: {log.diagnosis}
+              </div>
             ))}
           </div>
         )}

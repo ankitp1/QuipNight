@@ -27,6 +27,8 @@ interface HostRevealProps {
   soundEnabled: boolean;
   onSetRevealCount: (count: number) => void;
   onStartVoting: () => void;
+  onEnterVoteCheckIn: () => void;
+  onGrantVoteExtension: () => void;
   onFinishVoting: () => void;
   onNextMatchup: () => void;
 }
@@ -39,6 +41,8 @@ export function HostReveal({
   soundEnabled,
   onSetRevealCount,
   onStartVoting,
+  onEnterVoteCheckIn,
+  onGrantVoteExtension,
   onFinishVoting,
   onNextMatchup,
 }: HostRevealProps) {
@@ -46,6 +50,9 @@ export function HostReveal({
   const idx = room.state.revealIndex;
   const step = room.state.revealStep;
   const revealCount = room.state.answerRevealCount ?? 0;
+  const awaitingCheckIn = Boolean(room.state.awaitingCheckIn);
+  const graceUsed = Boolean(room.state.graceUsed);
+  const extensionRequestCount = Object.keys(room.extensionRequests ?? {}).length;
 
   const matchups = room.matchups?.[String(round)] ?? [];
   const matchup = matchups[idx];
@@ -70,12 +77,30 @@ export function HostReveal({
     onFinishVoting();
   };
 
+  const handleVoteExpire = () => {
+    // If zero votes arrived and we haven't checked in yet, ask if voters are still there
+    if (voteCount === 0 && !awaitingCheckIn && !graceUsed) {
+      speak('No votes yet! Are you still there? Tap your phone to vote!', { tone: 'hype' });
+      onEnterVoteCheckIn();
+      return;
+    }
+    triggerFinishVoting();
+  };
+
   const { remainingSec } = useServerCountdown(
     step === 'VOTING' ? room.state.deadlineAt : null,
     room.state.paused,
     room.state.pausedRemainingMs,
-    step === 'VOTING' ? triggerFinishVoting : undefined
+    step === 'VOTING' ? handleVoteExpire : undefined
   );
+
+  useEffect(() => {
+    if (step === 'VOTING' && awaitingCheckIn && extensionRequestCount > 0) {
+      speak('Adding 15 extra seconds for voting!', { tone: 'hype' });
+      onGrantVoteExtension();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, awaitingCheckIn, extensionRequestCount]);
 
   // Hands-free auto-advance after results (longer on SWEEP! so confetti + voice finish)
   const resultsAutoSec = useAutoAdvance(
@@ -233,13 +258,18 @@ export function HostReveal({
       <h1 className="host-prompt-banner">{matchup.promptText}</h1>
 
       {step === 'VOTING' && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap', justifyContent: 'center' }}>
           <span style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--accent-gold)' }}>
-            Vote on your phone now!
+            {awaitingCheckIn ? 'No votes yet — still there? Tap to vote!' : 'Vote on your phone now!'}
           </span>
           <div className={`host-timer-ring ${remainingSec <= 5 && !room.state.paused ? 'urgent' : ''}`}>
             {room.state.paused ? 'PAUSED' : `${remainingSec}s`}
           </div>
+          {awaitingCheckIn && (
+            <button type="button" className="btn btn-gold btn-sm" onClick={onGrantVoteExtension}>
+              +15s Voting
+            </button>
+          )}
         </div>
       )}
 

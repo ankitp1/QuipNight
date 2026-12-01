@@ -46,6 +46,8 @@ export interface RoomState {
   paused: boolean;
   pausedRemainingMs: number | null;
   answerRevealCount: number; // 0, 1, 2 for staggered reveal on host
+  awaitingCheckIn?: boolean;
+  graceUsed?: boolean;
 }
 
 export interface PlayerRecord {
@@ -122,6 +124,20 @@ export interface RoomData {
   votes?: Record<string, Record<string, Record<string, MatchupVote>>>;
   finalRound?: FinalRoundData;
   finalVotes?: Record<string, FinalVoteBallot>;
+  extensionRequests?: Record<string, number>;
+  errorLogs?: Record<
+    string,
+    {
+      device: 'host' | 'phone';
+      uid: string | null;
+      action: string;
+      errorCode: string;
+      message: string;
+      diagnosis: string;
+      clientTimeIso: string;
+      createdAt?: number;
+    }
+  >;
 }
 
 export const ROOM_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
